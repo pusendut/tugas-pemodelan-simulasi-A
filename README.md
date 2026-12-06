@@ -14,16 +14,20 @@ Repositori ini berisi pengerjaan lengkap **4 aktivitas tugas** mata kuliah **Pem
 2. [Aktivitas 2: Simulasi Alur Keberangkatan Penumpang Bandara](#aktivitas-2-simulasi-alur-keberangkatan-penumpang-bandara)
    - [Penjelasan Tugas](#penjelasan-tugas-aktivitas-2)
    - [Jawaban & Pembahasan](#jawaban--pembahasan-aktivitas-2)
+   - [Kesimpulan](#kesimpulan-aktivitas-2)
 3. [Aktivitas 3: Pemilahan Ruang Tunggu dengan Branch, DiscreteDistribution, & EntityLogger](#aktivitas-3-pemilahan-ruang-tunggu-dengan-branch-discretedistribution--entitylogger)
    - [Penjelasan Tugas](#penjelasan-tugas-aktivitas-3)
    - [Jawaban & Pembahasan](#jawaban--pembahasan-aktivitas-3)
+   - [Kesimpulan](#kesimpulan-aktivitas-3)
 4. [Aktivitas 4: Pemilahan Ruang Tunggu Berbasis Atribut Entitas (`kodePenumpang`)](#aktivitas-4-pemilahan-ruang-tunggu-berbasis-atribut-entitas-kodepenumpang)
    - [Penjelasan Tugas](#penjelasan-tugas-aktivitas-4)
    - [Jawaban & Pembahasan](#jawaban--pembahasan-aktivitas-4)
+   - [Kesimpulan](#kesimpulan-aktivitas-4)
 5. [Aktivitas 5: Random Number Generator (LCM) & Random Variate Generator (Inverse Transformation)](#aktivitas-5-random-number-generator-lcm--random-variate-generator-inverse-transformation)
    - [Penjelasan Tugas](#penjelasan-tugas-aktivitas-5)
    - [Jawaban & Pembahasan Sheet 1 (LCM)](#jawaban--pembahasan-sheet-1-linear-congruential-method-lcm)
    - [Jawaban & Pembahasan Sheet 2 (Inverse Transformation)](#jawaban--pembahasan-sheet-2-inverse-transformation-technique)
+   - [Kesimpulan](#kesimpulan-aktivitas-5)
 
 ---
 
@@ -176,6 +180,12 @@ PemeriksaanKeamanan NextComponent { JalanKeRuangTunggu }
 JalanKeRuangTunggu NextComponent { RuangTunggu }
 ```
 
+### Kesimpulan (Aktivitas 2)
+
+1. Pemodelan stokastik menggunakan objek *Probability Distribution* (`ExponentialDistribution`, `TriangularDistribution`, dan `NormalDistribution`) mampu merepresentasikan variasi acak waktu antar-kedatangan, waktu berjalan penumpang, serta waktu pelayanan petugas di bandara secara lebih realistis dibandingkan model deterministik pada Tugas 1.
+2. Pada `TriangularDistribution` di JaamSim (`MinValue = 100 s`, `Mode = 160 s`, `MaxValue = 350 s`), nilai `160 detik` berperan sebagai modus sehingga menghasilkan rata-rata aktual sebesar `203,33 detik`, sedangkan batas bawah `MinValue { 0 s }` pada `NormalDistribution` menjaga agar waktu proses selalu bernilai non-negatif selama simulasi.
+3. Dengan ketersediaan 1 petugas dan 1 antrean pada tiap titik layanan, loket *check-in* ($\mu_1 = 1/240\text{ penumpang/detik}$) menjadi titik kemacetan utama (*bottleneck*) terhadap laju kedatangan penumpang ($\lambda = 1/75\text{ penumpang/detik}$), sehingga antrean terpanjang terakumulasi pada `AntreanCheckIn`.
+
 ---
 
 ## Aktivitas 3: Pemilahan Ruang Tunggu dengan Branch, DiscreteDistribution, & EntityLogger
@@ -265,6 +275,11 @@ this.SimTime	this.obj	this.obj.TotalTime
 5660.3655	Penumpang18	4120.8616
 6647.8915	Penumpang25	4866.3238
 ```
+
+### Kesimpulan (Aktivitas 3)
+
+1. Penggunaan objek `Branch` (`PemilahTujuan`) yang dihubungkan langsung ke `DiscreteDistribution` (`DistTujuan` dengan probabilitas `0.90` domestik dan `0.10` internasional) efektif memisahkan aliran entitas menuju `RuangTungguDomestik` dan `RuangTungguInternasional` secara proporsional tanpa memerlukan penyimpanan atribut pada entitas.
+2. Penempatan dua objek `EntityLogger` (`LoggerDomestik` dan `LoggerInternasional`) tepat sebelum masing-masing `EntitySink` memudahkan pencatatan otomatis waktu selesai simulasi (`SimTime`) serta total waktu penumpang berada di dalam sistem (`TotalTime`) ke file `.log` terpisah untuk tiap tujuan penerbangan.
 
 ---
 
@@ -370,6 +385,11 @@ this.SimTime	this.obj	this.obj.TotalTime	this.obj.kodePenumpang
 7238.3495	Penumpang25	5463.5913	2
 8282.3570	Penumpang31	6231.7392	2
 ```
+
+### Kesimpulan (Aktivitas 4)
+
+1. Pendekatan berbasis atribut entitas `kodePenumpang` pada `SimEntity` yang diisi menggunakan objek `Assign` (`this.obj.kodePenumpang = [DiscreteDistribution2].Value`) memberikan fleksibilitas pemodelan yang lebih tinggi dibandingkan percabangan langsung pada Aktivitas 3, karena informasi jenis penerbangan melekat pada masing-masing entitas sejak awal memasuki sistem hingga keluar menuju ruang tunggu.
+2. Pemilahan aliran pada objek `Branch` menggunakan ekspresi `'this.obj.kodePenumpang'` serta perekaman `DataSource` pada `EntityLogger1` dan `EntityLogger2` berhasil memisahkan dan memverifikasi data penumpang domestik (`kodePenumpang = 1`, `87,8%`) dan internasional (`kodePenumpang = 2`, `12,2%`) secara konsisten terhadap proporsi teoritis `90% : 10%`.
 
 ---
 
@@ -531,3 +551,8 @@ $$
 | Simpangan Baku Sampel ($S$) | `49.3645` | `3.7709` |
 | Nilai Minimum | `0.2309` | `0.1664` |
 | Nilai Maksimum | `256.4675` | `17.8454` |
+
+### Kesimpulan (Aktivitas 5)
+
+1. Implementasi metode *Linear Congruential Method* (LCM) pada Sheet 1 dengan parameter periode penuh ($X_0 = 12345$, $a = 25173$, $c = 13849$, $m = 65536$) berhasil membangkitkan 150 bilangan acak seragam $R_i \in (0, 1)$ menggunakan formula Excel tanpa pengulangan siklus pendek, dengan rata-rata sampel `0.506435` (mendekati nilai teoritis $E(R) = 0.500000$) dan variansi sampel `0.092969` (mendekati nilai teoritis $V(R) = 1/12 \approx 0.083333$).
+2. Implementasi teknik *Inverse Transformation* pada Sheet 2 dengan mengambil sumber bilangan acak langsung dari Sheet 1 berhasil menghasilkan masing-masing 150 sampel variabel acak **Distribusi Eksponensial** ($\lambda = 0.02$, rata-rata sampel `51.6915` terhadap mean teoritis `50.0000`) dan **Distribusi Weibull** ($\alpha = 6, \beta = 1.5$, rata-rata sampel `5.5201` terhadap mean teoritis `5.4165`) yang sesuai dengan karakteristik distribusi teoritisnya.
