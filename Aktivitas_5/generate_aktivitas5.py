@@ -33,11 +33,14 @@ def build_aktivitas5_excel(output_path: str) -> None:
     ws1 = wb.active
     ws1.title = "Sheet1_LCM"
 
-    # Identity starting at cell A1
-    ws1["A1"] = "Pemodelan dan Simulasi (A) - Aktivitas 5 (Sheet 1: LCM Random Number Generator)"
-    ws1["A1"].font = title_font
-    ws1["A2"] = "Azhar Abiyu Rasendriya Harun - 5025211177"
-    ws1["A2"].font = member_font
+    # Group Identity starting strictly at cell A1
+    ws1["A1"] = "1. Azhar Abiyu Rasendriya Harun (NRP: 5025211177) - HADIR"
+    ws1["A2"] = "2. Anggota Kelompok 2 (NRP: 50252XXXXX) - HADIR"
+    ws1["A3"] = "3. Anggota Kelompok 3 (NRP: 50252XXXXX) - HADIR"
+    for r in (1, 2, 3):
+        ws1[f"A{r}"].font = member_font
+    ws1["A4"] = "Pemodelan dan Simulasi (A) - Aktivitas 5 (Sheet 1: LCM Random Number Generator)"
+    ws1["A4"].font = title_font
 
     # LCM Parameters (Full-period Mixed LCG: m = 2^16 = 65536, a = 1 + 4k = 25173, c = 13849 odd)
     x0, a, c, m = 12345, 25173, 13849, 65536
@@ -175,11 +178,14 @@ def build_aktivitas5_excel(output_path: str) -> None:
     # =========================================================================
     ws2 = wb.create_sheet(title="Sheet2_InverseTransform")
 
-    # Identity starting at cell A1
-    ws2["A1"] = "Pemodelan dan Simulasi (A) - Aktivitas 5 (Sheet 2: Inverse Transformation RVG)"
-    ws2["A1"].font = title_font
-    ws2["A2"] = "Azhar Abiyu Rasendriya Harun - 5025211177"
-    ws2["A2"].font = member_font
+    # Group Identity starting strictly at cell A1
+    ws2["A1"] = "1. Azhar Abiyu Rasendriya Harun (NRP: 5025211177) - HADIR"
+    ws2["A2"] = "2. Anggota Kelompok 2 (NRP: 50252XXXXX) - HADIR"
+    ws2["A3"] = "3. Anggota Kelompok 3 (NRP: 50252XXXXX) - HADIR"
+    for r in (1, 2, 3):
+        ws2[f"A{r}"].font = member_font
+    ws2["A4"] = "Pemodelan dan Simulasi (A) - Aktivitas 5 (Sheet 2: Inverse Transformation RVG)"
+    ws2["A4"].font = title_font
 
     # Parameters for Variate 1 (Exponential) & Variate 2 (Weibull)
     lam = 0.02       # Exponential rate parameter lambda -> Mean = 50

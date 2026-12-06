@@ -4,10 +4,13 @@ Repositori ini berisi pengerjaan lengkap **4 aktivitas tugas kelompok** mata kul
 
 ---
 
-## Identitas Mahasiswa
+## Anggota Kelompok
 
-- **Nama:** Azhar Abiyu Rasendriya Harun
-- **NRP:** `5025211177`
+| No | Nama Lengkap | NRP | Status Kehadiran |
+| :-: | :--- | :---: | :---: |
+| 1 | **Azhar Abiyu Rasendriya Harun** | `5025211177` | HADIR |
+| 2 | **Anggota Kelompok 2** | `50252XXXXX` | HADIR |
+| 3 | **Anggota Kelompok 3** | `50252XXXXX` | HADIR |
 
 ---
 
@@ -58,18 +61,18 @@ tugas-pemodelan-simulasi-A/
 
 ### Penjelasan Tugas (Aktivitas 2)
 
-Mengembangkan model JaamSim dari Tugas 1 agar dapat memodelkan proses keberangkatan penumpang di gedung bandara secara stokastik sebagai berikut:
-1. Seorang penumpang memasuki pintu masuk gedung bandara dengan **waktu antar-kedatangan berdistribusi eksponensial** dengan rata-rata **75 detik**.
-2. Penumpang berjalan menuju loket *check-in* (**distribusi segitiga**: nilai minimum **100 detik**, rata-rata/modus **160 detik**, dan maksimum **350 detik**).
-3. Penumpang dilayani oleh petugas *check-in* (**distribusi normal**: rata-rata **240 detik** dan simpangan baku **100 detik**).
-4. Penumpang berjalan menuju area pemeriksaan identitas (**distribusi segitiga**: nilai minimum **100 detik**, rata-rata/modus **160 detik**, dan maksimum **350 detik**).
-5. Penumpang melewati area pemeriksaan identitas dan berjalan menuju serta dilayani di area pemeriksaan keamanan (**distribusi normal**: rata-rata **100 detik** dan simpangan baku **30 detik**).
-6. Penumpang berjalan menuju ruang tunggu (**distribusi segitiga**: nilai minimum **100 detik**, rata-rata/modus **160 detik**, dan maksimum **350 detik**). Ketika memasuki ruang tunggu, tidak ada proses lebih lanjut yang dimodelkan.
+Mengembangkan satu model JaamSim dari Tugas 1 yang telah dibuat anggota kelompok agar dapat memodelkan proses keberangkatan penumpang di gedung bandara sesuai redaksi soal berikut:
+1. Seorang penumpang memasuki pintu masuk gedung bandara (**waktu antar-kedatangan berdistribusi eksponensial** dengan rata-rata **75 detik**).
+2. Berjalan menuju loket *check-in* (**distribusi segitiga** dengan nilai minimum **100 detik**, rata-rata **160 detik**, dan maksimum **350 detik**).
+3. Dilayani oleh petugas *check-in* (**distribusi normal** dengan rata-rata **240 detik** dan deviasi standar **100 detik**).
+4. Berjalan menuju area pemeriksaan identitas (**distribusi segitiga** dengan nilai minimum **100 detik**, rata-rata **160 detik**, dan maksimum **350 detik**).
+5. Berjalan menuju area pemeriksaan keamanan (**distribusi normal** dengan rata-rata **100 detik** dan deviasi standar **30 detik**).
+6. Akhirnya berjalan menuju ruang tunggu (**distribusi segitiga** dengan nilai minimum **100 detik**, rata-rata **160 detik**, dan maksimum **350 detik**). Ketika penumpang memasuki ruang tunggu, tidak ada proses lebih lanjut yang perlu dimodelkan.
 
-**Ketentuan & Catatan:**
-- Hanya tersedia **1 loket check-in** dengan 1 petugas, **1 area pemeriksaan identitas** dengan 1 petugas, dan **1 area pemeriksaan keamanan** dengan 1 petugas. Masing-masing hanya dapat melayani **1 penumpang dalam satu waktu**, sehingga penumpang lain harus mengantre.
+**Ketentuan Resmi & Catatan pada Soal:**
+- Hanya tersedia **1 loket check-in** dengan 1 petugas *check-in*, **1 area pemeriksaan identitas** dengan 1 petugas pemeriksa identitas, dan **1 area pemeriksaan keamanan** dengan 1 petugas pemeriksa keamanan. Masing-masing hanya dapat melayani **1 penumpang dalam satu waktu**, dan penumpang lain yang datang harus mengantre.
 - Menggunakan objek **Probability Distribution** yang sesuai dari panel *Model Builder* untuk setiap kedatangan atau proses yang mengandung unsur acak (*randomness*).
-- Mencantumkan nama dan NIM/NRP anggota kelompok beserta keterangan `"HADIR"` / `"TIDAK HADIR"` di kiri atas model, serta menyimpan file dengan nama `Activity2.cfg`.
+- Mencantumkan nama dan NIM/NRP setiap anggota kelompok beserta keterangan `"HADIR"` / `"TIDAK HADIR"` di bagian kiri atas model, serta menyimpan file dengan nama `Activity2.cfg`.
 
 ---
 
@@ -79,46 +82,73 @@ Mengembangkan model JaamSim dari Tugas 1 agar dapat memodelkan proses keberangka
 
 ```mermaid
 flowchart LR
-    G["KedatanganPenumpang<br/>(EntityGenerator)<br/>Exp(75 s)"] --> W1["JalanKeCheckIn<br/>(EntityConveyor)<br/>Tri(100, 160, 350 s)"]
+    G["KedatanganPenumpang<br/>(EntityGenerator)<br/>Exp(Mean = 75 s)"] --> W1["JalanKeCheckIn<br/>(EntityConveyor)<br/>Tri(100, 160, 350 s)"]
     W1 --> Q1["AntreanCheckIn + LoketCheckIn<br/>(Queue + Server)<br/>Norm(240, 100 s)"]
     Q1 --> W2["JalanKeIdentitas<br/>(EntityConveyor)<br/>Tri(100, 160, 350 s)"]
-    W2 --> Q2["AntreanIdentitas + PemeriksaanIdentitas<br/>(Queue + Server)<br/>45 s"]
-    Q2 --> W3["JalanKeKeamanan<br/>(EntityConveyor)<br/>60 s"]
-    W3 --> Q3["AntreanKeamanan + PemeriksaanKeamanan<br/>(Queue + Server)<br/>Norm(100, 30 s)"]
+    W2 --> Q2["AntreanIdentitas + PemeriksaanIdentitas<br/>(Queue + Server)<br/>Asumsi: 45 s*"]
+    Q2 --> W3["JalanKeKeamanan<br/>(EntityConveyor)<br/>Asumsi: 60 s*"]
+    W3 --> Q3["AntreanKeamanan + PemeriksaanKeamanan<br/>(Queue + Server)<br/>Norm(100, 30 s)*"]
     Q3 --> W4["JalanKeRuangTunggu<br/>(EntityConveyor)<br/>Tri(100, 160, 350 s)"]
     W4 --> S["RuangTunggu<br/>(EntitySink)"]
 ```
+*\*Keterangan tanda bintang (`*`): lihat bagian **Ketidakjelasan Instruksi & Asumsi Sementara** pada subbab 3 di bawah.*
 
 #### 2. Pemetaan Objek & Distribusi Probabilitas pada JaamSim
 
-| Komponen Sistem | Objek JaamSim | Tipe Objek | Konfigurasi Parameter Input Editor |
-| :--- | :--- | :--- | :--- |
-| Entitas Penumpang | `Penumpang` | `SimEntity` | Objek prototipe yang dibangkitkan oleh generator |
-| Pintu Masuk Bandara | `KedatanganPenumpang` | `EntityGenerator` | `FirstArrivalTime` & `InterArrivalTime`: `DistKedatangan` |
-| Distribusi Kedatangan | `DistKedatangan` | `ExponentialDistribution` | `UnitType { TimeUnit }`, `Mean { 75 s }`, `RandomSeed { 1 }` |
-| Koridor ke Check-In | `JalanKeCheckIn` | `EntityConveyor` | `TravelTime { DistJalanCheckIn }` |
-| Distribusi Jalan 1 | `DistJalanCheckIn` | `TriangularDistribution` | `MinValue { 100 s }`, `Mode { 160 s }`, `MaxValue { 350 s }` |
-| Loket Check-In | `LoketCheckIn` | `Server` + `Queue` (`AntreanCheckIn`) | `WaitQueue { AntreanCheckIn }`, `ServiceTime { DistCheckIn }` |
-| Distribusi Check-In | `DistCheckIn` | `NormalDistribution` | `Mean { 240 s }`, `StandardDeviation { 100 s }`, `MinValue { 0 s }` |
-| Koridor ke Pemeriksaan ID | `JalanKeIdentitas` | `EntityConveyor` | `TravelTime { DistJalanIdentitas }` |
-| Distribusi Jalan 2 | `DistJalanIdentitas` | `TriangularDistribution` | `MinValue { 100 s }`, `Mode { 160 s }`, `MaxValue { 350 s }` |
-| Pemeriksaan Identitas | `PemeriksaanIdentitas` | `Server` + `Queue` (`AntreanIdentitas`) | `WaitQueue { AntreanIdentitas }`, `ServiceTime { 45 s }` |
-| Koridor ke Keamanan | `JalanKeKeamanan` | `EntityConveyor` | `TravelTime { 60 s }` |
-| Pemeriksaan Keamanan | `PemeriksaanKeamanan` | `Server` + `Queue` (`AntreanKeamanan`) | `WaitQueue { AntreanKeamanan }`, `ServiceTime { DistKeamanan }` |
-| Distribusi Keamanan | `DistKeamanan` | `NormalDistribution` | `Mean { 100 s }`, `StandardDeviation { 30 s }`, `MinValue { 0 s }` |
-| Koridor ke Ruang Tunggu | `JalanKeRuangTunggu` | `EntityConveyor` | `TravelTime { DistJalanRuangTunggu }` |
-| Distribusi Jalan 3 | `DistJalanRuangTunggu` | `TriangularDistribution` | `MinValue { 100 s }`, `Mode { 160 s }`, `MaxValue { 350 s }` |
-| Ruang Tunggu | `RuangTunggu` | `EntitySink` | Mengakhiri siklus hidup entitas penumpang |
+| Komponen Sistem | Objek JaamSim | Tipe Objek | Konfigurasi Input Editor | Status Ketentuan |
+| :--- | :--- | :--- | :--- | :--- |
+| Entitas Penumpang | `Penumpang` | `SimEntity` | Objek prototipe penumpang | Ketentuan Tugas |
+| Pintu Masuk Bandara | `KedatanganPenumpang` | `EntityGenerator` | `FirstArrivalTime` & `InterArrivalTime`: `DistKedatangan` | Ketentuan Tugas |
+| Distribusi Kedatangan | `DistKedatangan` | `ExponentialDistribution` | `UnitType { TimeUnit }`, `Mean { 75 s }` | Ketentuan Tugas (`75 s`) |
+| Koridor ke Check-In | `JalanKeCheckIn` | `EntityConveyor` | `TravelTime { DistJalanCheckIn }` | Ketentuan Tugas |
+| Distribusi Jalan 1 | `DistJalanCheckIn` | `TriangularDistribution` | `MinValue { 100 s }`, `Mode { 160 s }`, `MaxValue { 350 s }` | Ketentuan Tugas (`160 s` sbg `Mode`) |
+| Loket Check-In | `LoketCheckIn` | `Server` + `Queue` (`AntreanCheckIn`) | `WaitQueue { AntreanCheckIn }`, `ServiceTime { DistCheckIn }` | Ketentuan Tugas (1 server + antrean) |
+| Distribusi Check-In | `DistCheckIn` | `NormalDistribution` | `Mean { 240 s }`, `StandardDeviation { 100 s }`, `MinValue { 0 s }` | Ketentuan Tugas (`240 ± 100 s`) + batas `>= 0 s` |
+| Koridor ke Pemeriksaan ID | `JalanKeIdentitas` | `EntityConveyor` | `TravelTime { DistJalanIdentitas }` | Ketentuan Tugas |
+| Distribusi Jalan 2 | `DistJalanIdentitas` | `TriangularDistribution` | `MinValue { 100 s }`, `Mode { 160 s }`, `MaxValue { 350 s }` | Ketentuan Tugas (`160 s` sbg `Mode`) |
+| Pemeriksaan Identitas | `PemeriksaanIdentitas` | `Server` + `Queue` (`AntreanIdentitas`) | `WaitQueue { AntreanIdentitas }`, `ServiceTime { 45 s }` | Server + antrean: Ketentuan Tugas; `45 s`: **Asumsi Sementara** |
+| Koridor ke Keamanan | `JalanKeKeamanan` | `EntityConveyor` | `TravelTime { 60 s }` | **Asumsi Sementara** (lihat subbab 3) |
+| Pemeriksaan Keamanan | `PemeriksaanKeamanan` | `Server` + `Queue` (`AntreanKeamanan`) | `WaitQueue { AntreanKeamanan }`, `ServiceTime { DistKeamanan }` | Server + antrean: Ketentuan Tugas; penempatan `DistKeamanan`: **Asumsi Sementara** |
+| Distribusi Normal Keamanan | `DistKeamanan` | `NormalDistribution` | `Mean { 100 s }`, `StandardDeviation { 30 s }`, `MinValue { 0 s }` | Parameter `100 ± 30 s`: Ketentuan Tugas + batas `>= 0 s` |
+| Koridor ke Ruang Tunggu | `JalanKeRuangTunggu` | `EntityConveyor` | `TravelTime { DistJalanRuangTunggu }` | Ketentuan Tugas |
+| Distribusi Jalan 3 | `DistJalanRuangTunggu` | `TriangularDistribution` | `MinValue { 100 s }`, `Mode { 160 s }`, `MaxValue { 350 s }` | Ketentuan Tugas (`160 s` sbg `Mode`) |
+| Ruang Tunggu | `RuangTunggu` | `EntitySink` | Akhir proses simulasi | Ketentuan Tugas |
 
-#### 3. Catatan Teknis Penting Implementasi
-1. **Pembatasan Nilai Negatif (`MinValue { 0 s }`) pada `NormalDistribution`:**  
-   Pada `DistCheckIn` dengan $\mu = 240\text{ s}$ dan $\sigma = 100\text{ s}$, peluang munculnya sampel negatif pada distribusi normal tak-terbatas adalah $P(X \lt 0) = \Phi(-2.4) \approx 0.0082$ (`0.82%`). Di JaamSim, waktu layanan bernilai negatif akan memicu *runtime error*. Oleh sebab itu ditambahkan `MinValue { 0 s }` pada `DistCheckIn` dan `DistKeamanan` (*truncated normal* pada $X \ge 0$).
-2. **Parameter `Mode { 160 s }` pada `TriangularDistribution`:**  
-   Objek `TriangularDistribution` di JaamSim menerima parameter `MinValue`, `Mode` (nilai paling mungkin), dan `MaxValue`. Dengan batas minimum $a = 100\text{ s}$ dan maksimum $b = 350\text{ s}$, parameter tengah $160\text{ s}$ merepresentasikan `Mode` ($c = 160\text{ s}$).
-3. **Analisis Antrean (*Bottleneck*):**  
-   Laju kedatangan rata-rata penumpang adalah $\lambda = \frac{1}{75}\text{ penumpang/detik}$ ($48\text{ penumpang/jam}$), sedangkan kapasitas layanan 1 loket *check-in* adalah $\mu_1 = \frac{1}{240}\text{ penumpang/detik}$ ($15\text{ penumpang/jam}$). Karena rasio utilisasi $\rho_1 = \frac{\lambda}{\mu_1} = \frac{240}{75} = 3.2 > 1$, antrean utama terbentuk di `AntreanCheckIn`, sementara area pemeriksaan identitas dan keamanan di hilir menerima arus keluaran rata-rata tiap $\approx 240\text{ s}$ sehingga tetap lancar tanpa penumpukan berlebih.
+#### 3. Ketidakjelasan Instruksi & Asumsi Pemodelan Sementara (Pemeriksaan Identitas & Keamanan)
+Terdapat ketidakjelasan pada redaksi soal Aktivitas 2 terkait waktu proses di area pemeriksaan identitas dan area pemeriksaan keamanan:
+- **Redaksi narasi soal** menyebutkan *"berjalan menuju area pemeriksaan identitas (distribusi segitiga 100, 160, 350 detik), berjalan menuju area pemeriksaan keamanan (distribusi normal dengan rata-rata 100 detik dan deviasi standar 30 detik)"*, tanpa menyebutkan angka waktu pelayanan eksplisit untuk petugas pemeriksa identitas maupun petugas pemeriksa keamanan.
+- Di sisi lain, **Catatan resmi tugas** secara tegas mengharuskan adanya **1 area pemeriksaan identitas (1 petugas + antrean)** dan **1 area pemeriksaan keamanan (1 petugas + antrean)** karena model Aktivitas 2 merupakan pengembangan dari model kelompok pada **Tugas 1**.
+- Oleh karena itu, perlu ditegaskan bahwa:
+  1. Nilai **`ServiceTime { 45 s }`** pada `PemeriksaanIdentitas` dan **`TravelTime { 60 s }`** pada `JalanKeKeamanan` **bukan parameter resmi dari instruksi dosen**, melainkan nilai *placeholder* sementara agar objek `Server` dan `EntityConveyor` tetap berjalan sesuai struktur satu petugas dan satu antrean per area.
+  2. Penempatan `DistKeamanan` (`NormalDistribution` mean `100 s`, standar deviasi `30 s`) pada `PemeriksaanKeamanan` (bukan pada `JalanKeKeamanan`) juga masih merupakan **interpretasi sementara** yang menunggu konfirmasi parameter awal Tugas 1 kelompok atau klarifikasi dosen.
 
-#### 4. Cuplikan Konfigurasi Utama (`Activity2.cfg`)
+#### 4. Koreksi & Penjelasan Parameter Distribusi Segitiga (`TriangularDistribution`)
+- Pada redaksi soal tertulis *"distribusi segitiga dengan nilai minimum 100 detik, rata-rata 160 detik, dan maksimum 350 detik"*.
+- Secara matematis, rata-rata (*mean*) dari distribusi segitiga dengan batas minimum $a$, modus $c$ ($a \le c \le b$), dan maksimum $b$ adalah:
+
+$$
+\mu = \frac{a + c + b}{3}
+$$
+
+- Untuk $a = 100\text{ detik}$ dan $b = 350\text{ detik}$, nilai rata-rata terkecil yang mungkin (saat $c = 100\text{ detik}$) adalah $\frac{100 + 100 + 350}{3} = 183,33\text{ detik}$ (agar $\mu = 160\text{ detik}$ diperlukan $c = 30\text{ detik} \lt a$, yang tidak valid).
+- Selain itu, objek **`TriangularDistribution` pada JaamSim** menggunakan tiga parameter input **`MinValue`**, **`Mode`**, dan **`MaxValue`** (bukan `Mean`).
+- Oleh sebab itu, angka **`160 detik`** bukan merupakan *mean* sekaligus *mode*, melainkan **diperlakukan sebagai modus (`Mode = 160 s`)** dengan konfigurasi:
+  - `MinValue = 100 s`
+  - `Mode = 160 s`
+  - `MaxValue = 350 s`
+- Dengan parameter tersebut, **mean aktual** dari distribusi segitiga yang dijalankan oleh JaamSim adalah:
+
+$$
+\mu_{\text{aktual}} = \frac{100 + 160 + 350}{3} = \frac{610}{3} \approx 203,33\text{ detik}
+$$
+
+#### 5. Pengaturan Teknis & Analisis Tambahan (Di Luar Ketentuan Eksplisit Tugas)
+Bagian berikut merupakan pengaturan pengaman simulasi serta analisis antrean tambahan (bukan syarat eksplisit dari soal):
+1. **Batas Bawah `MinValue { 0 s }` pada `NormalDistribution`:** Pada `DistCheckIn` ($\mu = 240\text{ s}, \sigma = 100\text{ s}$), distribusi normal murni memiliki peluang nilai negatif sebesar $P(X \lt 0) = \Phi(-2.4) \approx 0.0082$ (`0.82%`). Penambahan `MinValue { 0 s }` berfungsi mencegah *runtime error* waktu negatif di JaamSim.
+2. **Durasi Simulasi (`RunDuration { 3 h }`):** Ditambahkan agar eksekusi simulasi dan perekaman file `.log` berhenti otomatis setelah `3 jam` waktu simulasi (`10.800 detik`).
+3. **Analisis Antrean (*Bottleneck*):** Laju kedatangan penumpang rata-rata adalah $\lambda = \frac{1}{75}\text{ penumpang/detik}$ ($48\text{ penumpang/jam}$), sedangkan kapasitas 1 loket *check-in* adalah $\mu_1 = \frac{1}{240}\text{ penumpang/detik}$ ($15\text{ penumpang/jam}$). Karena $\rho_1 = \frac{\lambda}{\mu_1} = 3.2 \gt 1$, antrean terpanjang terbentuk pada `AntreanCheckIn`.
+
+#### 6. Cuplikan Konfigurasi Utama (`Activity2.cfg`)
 ```cfg
 # Distribusi Probabilitas
 DistKedatangan Mean { 75  s }
@@ -351,9 +381,8 @@ this.SimTime	this.obj	this.obj.TotalTime	this.obj.kodePenumpang
 
 ## Aktivitas 5 — Random Number Generator (LCM) & Random Variate Generator (Inverse Transformation)
 
-> **File Jawaban:**
-> - Workbook Excel: [`Aktivitas_5/Aktivitas5.xlsx`](./Aktivitas_5/Aktivitas5.xlsx)
-> - Skrip Pembangkit & Verifikasi: [`Aktivitas_5/generate_aktivitas5.py`](./Aktivitas_5/generate_aktivitas5.py)
+> **File Jawaban Utama:** [`Aktivitas_5/Aktivitas5.xlsx`](./Aktivitas_5/Aktivitas5.xlsx)  
+> **Skrip Alat Bantu Pembangkit & Verifikasi (Tambahan):** [`Aktivitas_5/generate_aktivitas5.py`](./Aktivitas_5/generate_aktivitas5.py)
 
 ### Penjelasan Tugas (Aktivitas 5)
 
@@ -397,11 +426,13 @@ Agar 150 bilangan acak tidak mengalami pengulangan siklus pendek (*short repetit
 Dengan parameter ini, generator memiliki panjang siklus penuh $P = 65.536 \gg 150$, sehingga **ke-150 bilangan acak yang dibangkitkan seluruhnya unik (`150/150` nilai berbeda)** dan berada pada rentang $(0, 1)$.
 
 #### 2. Implementasi Rumus Excel pada `Sheet1_LCM`
-- Sel parameter: `B7 = 12345` ($X_0$), `B8 = 25173` ($a$), `B9 = 13849` ($c$), `B10 = 65536` ($m$).
-- Rumus pada baris iterasi pertama (`Baris 13`, $i = 1$) hingga `Baris 162` ($i = 150$):
+- **Identitas Kelompok (`A1:A3`):** Mencantumkan nama, NRP, dan keterangan kehadiran ketiga anggota kelompok mulai sel `A1` sesuai ketentuan tugas (begitu pula pada `A1:A3` di `Sheet2_InverseTransform`).
+- **Sel parameter:** `B7 = 12345` ($X_0$), `B8 = 25173` ($a$), `B9 = 13849` ($c$), `B10 = 65536` ($m$).
+- **Rumus pada baris iterasi pertama (`Baris 13`, $i = 1$) hingga `Baris 162` ($i = 150$):**
   - Kolom `B` ($X_{i-1}$): `=B7` pada baris 13, lalu `=C13` pada baris 14 dst.
   - Kolom `C` ($X_i$): `=MOD($B$8*B13+$B$9,$B$10)`
   - Kolom `D` ($R_i$): `=C13/$B$10`
+- *Catatan:* Tabel ringkasan statistik (`F6:H12`) dan grafik pada kedua sheet merupakan analisis pendukung tambahan di luar tabel utama 150 sampel.
 
 #### 3. Cuplikan Hasil 150 Bilangan Acak & Verifikasi Statistik (`Sheet1_LCM`)
 
