@@ -4,13 +4,10 @@ Repositori ini berisi pengerjaan lengkap **4 aktivitas tugas kelompok** mata kul
 
 ---
 
-## Anggota Kelompok
+## Identitas Mahasiswa
 
-| No | Nama Lengkap | NRP | Status |
-| :-: | :--- | :---: | :---: |
-| 1 | **Azhar Abiyu Rasendriya Harun** | `5025211177` | HADIR |
-| 2 | **Anggota Kelompok 2** | `50252XXXXX` | HADIR |
-| 3 | **Anggota Kelompok 3** | `50252XXXXX` | HADIR |
+- **Nama:** Azhar Abiyu Rasendriya Harun
+- **NRP:** `5025211177`
 
 ---
 
