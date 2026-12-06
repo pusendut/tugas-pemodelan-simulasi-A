@@ -1,0 +1,14 @@
+Aktivitas3-LoggerInternasional.log
+
+Simulation.RunDuration	{ 3.0 h }
+
+this.SimTime	this.obj	this.obj.TotalTime
+[s]		[s]
+
+1909.4016	Penumpang3	1609.2191
+4834.6627	Penumpang16	3848.1860
+5660.3655	Penumpang18	4120.8616
+6647.8915	Penumpang25	4866.3238
+8785.9486	Penumpang32	6620.8097
+9112.0938	Penumpang34	6813.5499
+10138.7616	Penumpang38	6907.1884

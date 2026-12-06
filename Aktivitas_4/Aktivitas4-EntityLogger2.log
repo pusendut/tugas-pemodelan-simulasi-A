@@ -1,0 +1,12 @@
+Aktivitas4-EntityLogger2.log
+
+Simulation.RunDuration	{ 3.0 h }
+
+this.SimTime	this.obj	this.obj.TotalTime	this.obj.kodePenumpang
+[s]		[s]	
+
+3033.4466	Penumpang12	2393.0709	2
+3953.8103	Penumpang13	3299.2188	2
+6583.9079	Penumpang26	4802.3464	2
+7238.3495	Penumpang25	5463.5913	2
+8282.3570	Penumpang31	6231.7392	2
