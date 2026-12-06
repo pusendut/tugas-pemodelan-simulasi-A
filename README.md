@@ -441,7 +441,7 @@ $$
 Fungsi distribusi kumulatif (*CDF*):
 
 $$
-F(x) = \int_0^x \lambda e^{-\lambda t}\,\mathrm{d}t = 1 - e^{-\lambda x}, \qquad x \ge 0
+F(x) = \int_0^x \lambda e^{-\lambda t} \thinspace \mathrm{d}t = 1 - e^{-\lambda x}, \qquad x \ge 0
 $$
 
 Langkah *Inverse Transformation* dengan menyamakan $F(X) = R$:
