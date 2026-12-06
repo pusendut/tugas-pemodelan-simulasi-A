@@ -1,16 +1,10 @@
 # Tugas Pemodelan dan Simulasi (A)
 
-Repositori ini berisi pengerjaan lengkap **4 aktivitas tugas kelompok** mata kuliah **Pemodelan dan Simulasi (Kelas A)** Departemen Teknik Informatika, FTEIC, Institut Teknologi Sepuluh Nopember (ITS), meliputi **Aktivitas 2, Aktivitas 3, Aktivitas 4** (menggunakan simulator kejadian diskrit **JaamSim**) serta **Aktivitas 5** (menggunakan **Microsoft Excel** untuk *Random Number Generation* & *Random Variate Generation*).
+Repositori ini berisi pengerjaan lengkap **4 aktivitas tugas** mata kuliah **Pemodelan dan Simulasi (Kelas A)** Departemen Teknik Informatika, FTEIC, Institut Teknologi Sepuluh Nopember (ITS), meliputi **Aktivitas 2, Aktivitas 3, Aktivitas 4** (menggunakan simulator kejadian diskrit **JaamSim**) serta **Aktivitas 5** (menggunakan **Microsoft Excel** untuk *Random Number Generation* & *Random Variate Generation*).
 
 ---
 
-## Anggota Kelompok
-
-| No | Nama Lengkap | NRP | Status Kehadiran |
-| :-: | :--- | :---: | :---: |
-| 1 | **Azhar Abiyu Rasendriya Harun** | `5025211177` | HADIR |
-| 2 | **Anggota Kelompok 2** | `50252XXXXX` | HADIR |
-| 3 | **Anggota Kelompok 3** | `50252XXXXX` | HADIR |
+**Azhar Abiyu Rasendriya Harun** (`5025211177`)
 
 ---
 
@@ -426,7 +420,7 @@ Agar 150 bilangan acak tidak mengalami pengulangan siklus pendek (*short repetit
 Dengan parameter ini, generator memiliki panjang siklus penuh $P = 65.536 \gg 150$, sehingga **ke-150 bilangan acak yang dibangkitkan seluruhnya unik (`150/150` nilai berbeda)** dan berada pada rentang $(0, 1)$.
 
 #### 2. Implementasi Rumus Excel pada `Sheet1_LCM`
-- **Identitas Kelompok (`A1:A3`):** Mencantumkan nama, NRP, dan keterangan kehadiran ketiga anggota kelompok mulai sel `A1` sesuai ketentuan tugas (begitu pula pada `A1:A3` di `Sheet2_InverseTransform`).
+- **Identitas (`A1`):** Mencantumkan nama dan NRP (`Azhar Abiyu Rasendriya Harun - 5025211177`) mulai sel `A1` pada `Sheet1_LCM` maupun `Sheet2_InverseTransform`.
 - **Sel parameter:** `B7 = 12345` ($X_0$), `B8 = 25173` ($a$), `B9 = 13849` ($c$), `B10 = 65536` ($m$).
 - **Rumus pada baris iterasi pertama (`Baris 13`, $i = 1$) hingga `Baris 162` ($i = 150$):**
   - Kolom `B` ($X_{i-1}$): `=B7` pada baris 13, lalu `=C13` pada baris 14 dst.
