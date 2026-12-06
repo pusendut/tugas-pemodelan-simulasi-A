@@ -1,6 +1,6 @@
 # Tugas Pemodelan dan Simulasi (A)
 
-Repositori ini berisi pengerjaan lengkap **4 aktivitas tugas kelompok** mata kuliah **Pemodelan dan Simulasi (Kelas A)** Departemen Teknik Informatika, FTEIC — Institut Teknologi Sepuluh Nopember (ITS), meliputi **Aktivitas 2, Aktivitas 3, Aktivitas 4** (menggunakan simulator kejadian diskrit **JaamSim**) serta **Aktivitas 5** (menggunakan **Microsoft Excel** untuk *Random Number Generation* & *Random Variate Generation*).
+Repositori ini berisi pengerjaan lengkap **4 aktivitas tugas kelompok** mata kuliah **Pemodelan dan Simulasi (Kelas A)** Departemen Teknik Informatika, FTEIC, Institut Teknologi Sepuluh Nopember (ITS), meliputi **Aktivitas 2, Aktivitas 3, Aktivitas 4** (menggunakan simulator kejadian diskrit **JaamSim**) serta **Aktivitas 5** (menggunakan **Microsoft Excel** untuk *Random Number Generation* & *Random Variate Generation*).
 
 ---
 
@@ -17,19 +17,19 @@ Repositori ini berisi pengerjaan lengkap **4 aktivitas tugas kelompok** mata kul
 ## Daftar Isi
 
 1. [Struktur Repositori](#struktur-repositori)
-2. [Aktivitas 2 — Simulasi Alur Keberangkatan Penumpang Bandara](#aktivitas-2--simulasi-alur-keberangkatan-penumpang-bandara)
+2. [Aktivitas 2: Simulasi Alur Keberangkatan Penumpang Bandara](#aktivitas-2-simulasi-alur-keberangkatan-penumpang-bandara)
    - [Penjelasan Tugas](#penjelasan-tugas-aktivitas-2)
    - [Jawaban & Pembahasan](#jawaban--pembahasan-aktivitas-2)
-3. [Aktivitas 3 — Pemilahan Ruang Tunggu dengan Branch, DiscreteDistribution, & EntityLogger](#aktivitas-3--pemilahan-ruang-tunggu-dengan-branch-discretedistribution--entitylogger)
+3. [Aktivitas 3: Pemilahan Ruang Tunggu dengan Branch, DiscreteDistribution, & EntityLogger](#aktivitas-3-pemilahan-ruang-tunggu-dengan-branch-discretedistribution--entitylogger)
    - [Penjelasan Tugas](#penjelasan-tugas-aktivitas-3)
    - [Jawaban & Pembahasan](#jawaban--pembahasan-aktivitas-3)
-4. [Aktivitas 4 — Pemilahan Ruang Tunggu Berbasis Atribut Entitas (`kodePenumpang`)](#aktivitas-4--pemilahan-ruang-tunggu-berbasis-atribut-entitas-kodepenumpang)
+4. [Aktivitas 4: Pemilahan Ruang Tunggu Berbasis Atribut Entitas (`kodePenumpang`)](#aktivitas-4-pemilahan-ruang-tunggu-berbasis-atribut-entitas-kodepenumpang)
    - [Penjelasan Tugas](#penjelasan-tugas-aktivitas-4)
    - [Jawaban & Pembahasan](#jawaban--pembahasan-aktivitas-4)
-5. [Aktivitas 5 — Random Number Generator (LCM) & Random Variate Generator (Inverse Transformation)](#aktivitas-5--random-number-generator-lcm--random-variate-generator-inverse-transformation)
+5. [Aktivitas 5: Random Number Generator (LCM) & Random Variate Generator (Inverse Transformation)](#aktivitas-5-random-number-generator-lcm--random-variate-generator-inverse-transformation)
    - [Penjelasan Tugas](#penjelasan-tugas-aktivitas-5)
-   - [Jawaban & Pembahasan Sheet 1 (LCM)](#jawaban--pembahasan-sheet-1--linear-congruential-method-lcm)
-   - [Jawaban & Pembahasan Sheet 2 (Inverse Transformation)](#jawaban--pembahasan-sheet-2--inverse-transformation-technique)
+   - [Jawaban & Pembahasan Sheet 1 (LCM)](#jawaban--pembahasan-sheet-1-linear-congruential-method-lcm)
+   - [Jawaban & Pembahasan Sheet 2 (Inverse Transformation)](#jawaban--pembahasan-sheet-2-inverse-transformation-technique)
 
 ---
 
@@ -55,7 +55,7 @@ tugas-pemodelan-simulasi-A/
 
 ---
 
-## Aktivitas 2 — Simulasi Alur Keberangkatan Penumpang Bandara
+## Aktivitas 2: Simulasi Alur Keberangkatan Penumpang Bandara
 
 > **File Jawaban:** [`Aktivitas_2/Activity2.cfg`](./Aktivitas_2/Activity2.cfg)
 
@@ -184,7 +184,7 @@ JalanKeRuangTunggu NextComponent { RuangTunggu }
 
 ---
 
-## Aktivitas 3 — Pemilahan Ruang Tunggu dengan Branch, DiscreteDistribution, & EntityLogger
+## Aktivitas 3: Pemilahan Ruang Tunggu dengan Branch, DiscreteDistribution, & EntityLogger
 
 > **File Jawaban:**
 > - Model JaamSim: [`Aktivitas_3/Aktivitas3.cfg`](./Aktivitas_3/Aktivitas3.cfg)
@@ -274,7 +274,7 @@ this.SimTime	this.obj	this.obj.TotalTime
 
 ---
 
-## Aktivitas 4 — Pemilahan Ruang Tunggu Berbasis Atribut Entitas (`kodePenumpang`)
+## Aktivitas 4: Pemilahan Ruang Tunggu Berbasis Atribut Entitas (`kodePenumpang`)
 
 > **File Jawaban:**
 > - Model JaamSim: [`Aktivitas_4/Aktivitas4.cfg`](./Aktivitas_4/Aktivitas4.cfg)
@@ -352,7 +352,7 @@ EntityLogger2 DataSource { { 'this.obj.kodePenumpang' } }
 #### 4. Hasil Pencatatan Log (`Aktivitas4-EntityLogger1.log` & `Aktivitas4-EntityLogger2.log`)
 Pada simulasi berdurasi `3 jam` (`10.800 detik`), sebanyak **41 penumpang** tercatat masuk ruang tunggu dengan proporsi **36 penumpang domestik (`87.8%`)** dan **5 penumpang internasional (`12.2%`)**, sesuai ekspektasi probabilitas teoritis `90% : 10%`.
 
-Cuplikan `Aktivitas4-EntityLogger1.log` (Domestik — seluruh baris bernilai `kodePenumpang = 1`):
+Cuplikan `Aktivitas4-EntityLogger1.log` (Domestik, seluruh baris bernilai `kodePenumpang = 1`):
 ```text
 this.SimTime	this.obj	this.obj.TotalTime	this.obj.kodePenumpang
 [s]		[s]	
@@ -365,7 +365,7 @@ this.SimTime	this.obj	this.obj.TotalTime	this.obj.kodePenumpang
 ```
 *(Catatan: `Penumpang5` tiba sedikit lebih awal dari `Penumpang4` karena variasi acak waktu berjalan pada koridor `EntityConveyor` berdistribusi segitiga).*
 
-Isi lengkap `Aktivitas4-EntityLogger2.log` (Internasional — seluruh baris bernilai `kodePenumpang = 2`):
+Isi lengkap `Aktivitas4-EntityLogger2.log` (Internasional, seluruh baris bernilai `kodePenumpang = 2`):
 ```text
 this.SimTime	this.obj	this.obj.TotalTime	this.obj.kodePenumpang
 [s]		[s]	
@@ -379,7 +379,7 @@ this.SimTime	this.obj	this.obj.TotalTime	this.obj.kodePenumpang
 
 ---
 
-## Aktivitas 5 — Random Number Generator (LCM) & Random Variate Generator (Inverse Transformation)
+## Aktivitas 5: Random Number Generator (LCM) & Random Variate Generator (Inverse Transformation)
 
 > **File Jawaban Utama:** [`Aktivitas_5/Aktivitas5.xlsx`](./Aktivitas_5/Aktivitas5.xlsx)  
 > **Skrip Alat Bantu Pembangkit & Verifikasi (Tambahan):** [`Aktivitas_5/generate_aktivitas5.py`](./Aktivitas_5/generate_aktivitas5.py)
@@ -398,7 +398,7 @@ Membuat satu file Microsoft Excel (`Aktivitas5.xlsx`) dengan ketentuan:
 
 ---
 
-### Jawaban & Pembahasan Sheet 1 — Linear Congruential Method (LCM)
+### Jawaban & Pembahasan Sheet 1: Linear Congruential Method (LCM)
 
 #### 1. Dasar Teori & Pemilihan Parameter (`RNG1.pdf` Hal. 9 & Hal. 12)
 Berdasarkan **halaman 9 `RNG1.pdf`**, bentuk umum metode *Linear Congruential Method* (LCM) adalah:
@@ -454,11 +454,11 @@ Dengan parameter ini, generator memiliki panjang siklus penuh $P = 65.536 \gg 15
 
 ---
 
-### Jawaban & Pembahasan Sheet 2 — Inverse Transformation Technique
+### Jawaban & Pembahasan Sheet 2: Inverse Transformation Technique
 
-Dua distribusi kontinu yang dipilih berdasarkan penjabaran pada **`RVG1.pdf` halaman 7–13** adalah **Distribusi Eksponensial** dan **Distribusi Weibull**, menggunakan sumber bilangan acak seragam $R_1, \dots, R_{150}$ langsung dari `Sheet1_LCM`.
+Dua distribusi kontinu yang dipilih berdasarkan penjabaran pada **`RVG1.pdf` halaman 7-13** adalah **Distribusi Eksponensial** dan **Distribusi Weibull**, menggunakan sumber bilangan acak seragam $R_1, \dots, R_{150}$ langsung dari `Sheet1_LCM`.
 
-#### 1. Penurunan Rumus Variate 1: Distribusi Eksponensial (`RVG1.pdf` Hal. 7–9)
+#### 1. Penurunan Rumus Variate 1: Distribusi Eksponensial (`RVG1.pdf` Hal. 7-9)
 
 Fungsi kepadatan peluang (*PDF*):
 
@@ -487,7 +487,7 @@ $$
   =-LN(1-B15)/$B$7
   ```
 
-#### 2. Penurunan Rumus Variate 2: Distribusi Weibull (`RVG1.pdf` Hal. 10–13)
+#### 2. Penurunan Rumus Variate 2: Distribusi Weibull (`RVG1.pdf` Hal. 10-13)
 
 Fungsi kepadatan peluang (*PDF* sesuai notasi `RVG1.pdf` Hal. 10):
 
@@ -507,7 +507,7 @@ $$
 X = \alpha \left[-\ln(1 - R)\right]^{1/\beta}
 $$
 
-- **Parameter yang digunakan:** $\alpha = 6$ (*scale parameter*) dan $\beta = 1.5$ (*shape parameter*), merujuk langsung pada contoh grafik `Weibull(1.5, 6)` di **halaman 12–13 `RVG1.pdf`** (mean teoritis $\mu = \alpha \cdot \Gamma(1 + 1/\beta) = 6 \cdot \Gamma(5/3) \approx 5.4165$).
+- **Parameter yang digunakan:** $\alpha = 6$ (*scale parameter*) dan $\beta = 1.5$ (*shape parameter*), merujuk langsung pada contoh grafik `Weibull(1.5, 6)` di **halaman 12-13 `RVG1.pdf`** (mean teoritis $\mu = \alpha \cdot \Gamma(1 + 1/\beta) = 6 \cdot \Gamma(5/3) \approx 5.4165$).
 - **Rumus Excel (`Sheet2_InverseTransform` Kolom D):**
   ```excel
   =$B$11*(-LN(1-B15))^(1/$B$12)
