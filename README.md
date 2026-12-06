@@ -112,7 +112,7 @@ flowchart LR
 
 #### 3. Catatan Teknis Penting Implementasi
 1. **Pembatasan Nilai Negatif (`MinValue { 0 s }`) pada `NormalDistribution`:**  
-   Pada `DistCheckIn` dengan $\mu = 240\text{ s}$ dan $\sigma = 100\text{ s}$, peluang munculnya sampel negatif pada distribusi normal tak-terbatas adalah $P(X < 0) = \Phi(-2.4) \approx 0.82\%$. Di JaamSim, waktu layanan bernilai negatif akan memicu *runtime error*. Oleh sebab itu ditambahkan `MinValue { 0 s }` pada `DistCheckIn` dan `DistKeamanan` (*truncated normal* pada $X \ge 0$).
+   Pada `DistCheckIn` dengan $\mu = 240\text{ s}$ dan $\sigma = 100\text{ s}$, peluang munculnya sampel negatif pada distribusi normal tak-terbatas adalah $P(X \lt 0) = \Phi(-2.4) \approx 0.0082$ (`0.82%`). Di JaamSim, waktu layanan bernilai negatif akan memicu *runtime error*. Oleh sebab itu ditambahkan `MinValue { 0 s }` pada `DistCheckIn` dan `DistKeamanan` (*truncated normal* pada $X \ge 0$).
 2. **Parameter `Mode { 160 s }` pada `TriangularDistribution`:**  
    Objek `TriangularDistribution` di JaamSim menerima parameter `MinValue`, `Mode` (nilai paling mungkin), dan `MaxValue`. Dengan batas minimum $a = 100\text{ s}$ dan maksimum $b = 350\text{ s}$, parameter tengah $160\text{ s}$ merepresentasikan `Mode` ($c = 160\text{ s}$).
 3. **Analisis Antrean (*Bottleneck*):**  
@@ -360,7 +360,7 @@ this.SimTime	this.obj	this.obj.TotalTime	this.obj.kodePenumpang
 Membuat satu file Microsoft Excel (`Aktivitas5.xlsx`) dengan ketentuan:
 1. **Sheet 1:**
    - Membuat *Random Number Generator* (RNG) di Microsoft Excel yang mengimplementasikan teknik **Linear Congruential Method (LCM)** sesuai halaman 9 pada referensi `RNG1.pdf`.
-   - Mendemonstrasikan rumus Excel tersebut untuk membangkitkan **150 bilangan acak ($R_1, R_2, \dots, R_{150}$)**.
+   - Mendemonstrasikan rumus Excel tersebut untuk membangkitkan **150 bilangan acak** ($R_1, R_2, \dots, R_{150}$).
 2. **Sheet 2:**
    - Memilih **dua distribusi variabel acak** (*random variates*, misalnya *Exponential, Gamma, Weibull, Uniform, Beta*, dll.).
    - Membuat *Random Variate Generator* (RVG) di Microsoft Excel menggunakan teknik **Inverse Transformation** sesuai halaman 3 s.d. 15 pada referensi `RVG1.pdf`.
@@ -374,17 +374,21 @@ Membuat satu file Microsoft Excel (`Aktivitas5.xlsx`) dengan ketentuan:
 #### 1. Dasar Teori & Pemilihan Parameter (`RNG1.pdf` Hal. 9 & Hal. 12)
 Berdasarkan **halaman 9 `RNG1.pdf`**, bentuk umum metode *Linear Congruential Method* (LCM) adalah:
 
-$$X_{i+1} = (a X_i + c) \bmod m, \qquad i = 0, 1, 2, \dots$$
+$$
+X_{i+1} = (a X_i + c) \bmod m, \qquad i = 0, 1, 2, \dots
+$$
 
-$$R_i = \frac{X_i}{m}, \qquad i = 1, 2, \dots$$
+$$
+R_i = \frac{X_i}{m}, \qquad i = 1, 2, \dots
+$$
 
 dengan:
 - $X_0$: nilai awal (*seed*)
 - $a$: pengali (*multiplier*)
-- $c$: penambah (*increment*, dengan $c > 0$ disebut *Mixed Congruential Generator*)
+- $c$: penambah (*increment*, dengan $c \gt 0$ disebut *Mixed Congruential Generator*)
 - $m$: *modulus*
 
-Agar 150 bilangan acak tidak mengalami pengulangan siklus pendek (*short repetition cycle*), dipilih parameter yang memenuhi syarat **periode maksimum $P = m = 2^b$** pada **halaman 12 `RNG1.pdf`**:
+Agar 150 bilangan acak tidak mengalami pengulangan siklus pendek (*short repetition cycle*), dipilih parameter yang memenuhi syarat **periode maksimum** ($P = m = 2^b$) pada **halaman 12 `RNG1.pdf`**:
 1. $m = 2^b = 2^{16} = 65536$
 2. $c = 13849$ (bilangan ganjil $\implies \gcd(c, m) = 1$, tidak memiliki faktor persekutuan dengan $m$)
 3. $a = 25173$ (memenuhi $a = 1 + 4k$ dengan $k = 6293 \in \mathbb{Z}$)
@@ -414,8 +418,8 @@ Dengan parameter ini, generator memiliki panjang siklus penuh $P = 65.536 \gg 15
 | 150 | 63282 | 28083 | `0.428513` |
 
 **Evaluasi Sifat Keseragaman (`RNG1.pdf` Hal. 4):**
-- **Rata-rata sampel ($\bar{R}$):** `0.506435` (sangat dekat dengan nilai harapan teoritis $E(R) = \frac{1}{2} = 0.500000$)
-- **Variansi sampel ($S^2$):** `0.092969` (sangat dekat dengan variansi teoritis $V(R) = \frac{1}{12} \approx 0.083333$)
+- **Rata-rata sampel** ($\bar{R}$): `0.506435` (sangat dekat dengan nilai harapan teoritis $E(R) = \frac{1}{2} = 0.500000$)
+- **Variansi sampel** ($S^2$): `0.092969` (sangat dekat dengan variansi teoritis $V(R) = \frac{1}{12} \approx 0.083333$)
 
 ---
 
@@ -424,12 +428,28 @@ Dengan parameter ini, generator memiliki panjang siklus penuh $P = 65.536 \gg 15
 Dua distribusi kontinu yang dipilih berdasarkan penjabaran pada **`RVG1.pdf` halaman 7–13** adalah **Distribusi Eksponensial** dan **Distribusi Weibull**, menggunakan sumber bilangan acak seragam $R_1, \dots, R_{150}$ langsung dari `Sheet1_LCM`.
 
 #### 1. Penurunan Rumus Variate 1: Distribusi Eksponensial (`RVG1.pdf` Hal. 7–9)
-- Fungsi kepadatan peluang (*PDF*):
-  $$f(x) = \begin{cases} \lambda e^{-\lambda x}, & x \ge 0 \\ 0, & x < 0 \end{cases}$$
-- Fungsi distribusi kumulatif (*CDF*):
-  $$F(x) = \int_0^x \lambda e^{-\lambda t}\,dt = 1 - e^{-\lambda x}, \qquad x \ge 0$$
-- Langkah *Inverse Transformation* ($F(X) = R$):
-  $$1 - e^{-\lambda X} = R \implies e^{-\lambda X} = 1 - R \implies -\lambda X = \ln(1 - R) \implies X = -\frac{\ln(1 - R)}{\lambda}$$
+
+Fungsi kepadatan peluang (*PDF*):
+
+$$
+f(x) = \begin{cases}
+\lambda e^{-\lambda x}, & x \ge 0 \\
+0, & x \lt 0
+\end{cases}
+$$
+
+Fungsi distribusi kumulatif (*CDF*):
+
+$$
+F(x) = \int_0^x \lambda e^{-\lambda t}\,\mathrm{d}t = 1 - e^{-\lambda x}, \qquad x \ge 0
+$$
+
+Langkah *Inverse Transformation* dengan menyamakan $F(X) = R$:
+
+$$
+1 - e^{-\lambda X} = R \implies e^{-\lambda X} = 1 - R \implies -\lambda X = \ln(1 - R) \implies X = -\frac{\ln(1 - R)}{\lambda}
+$$
+
 - **Parameter yang digunakan:** $\lambda = 0.02$ (rata-rata teoritis $\mu = \frac{1}{\lambda} = 50$).
 - **Rumus Excel (`Sheet2_InverseTransform` Kolom C):**
   ```excel
@@ -437,14 +457,26 @@ Dua distribusi kontinu yang dipilih berdasarkan penjabaran pada **`RVG1.pdf` hal
   ```
 
 #### 2. Penurunan Rumus Variate 2: Distribusi Weibull (`RVG1.pdf` Hal. 10–13)
-- Fungsi kepadatan peluang (*PDF* sesuai notasi `RVG1.pdf` Hal. 10):
-  $$f(x) = \begin{cases} \dfrac{\beta}{\alpha^\beta} x^{\beta - 1} e^{-(x/\alpha)^\beta}, & x \ge 0 \\ 0, & \text{lainnya} \end{cases}$$
-- Langkah *Inverse Transformation* (`RVG1.pdf` Hal. 11):
-  - **Step 1 (CDF):** $F(x) = 1 - e^{-(x/\alpha)^\beta}, \quad x \ge 0$
-  - **Step 2:** $1 - e^{-(X/\alpha)^\beta} = R \implies e^{-(X/\alpha)^\beta} = 1 - R \implies \left(\frac{X}{\alpha}\right)^\beta = -\ln(1 - R)$
-  - **Step 3:**
-    $$X = \alpha \left[-\ln(1 - R)\right]^{1/\beta}$$
-- **Parameter yang digunakan:** $\alpha = 6$ (*scale parameter*) dan $\beta = 1.5$ (*shape parameter*), merujuk langsung pada contoh grafik `Weibull(1.5, 6)` di **halaman 12–13 `RVG1.pdf`** (mean teoritis $\mu = \alpha\,\Gamma\!\left(1 + \frac{1}{\beta}\right) = 6\,\Gamma\!\left(\frac{5}{3}\right) \approx 5.4165$).
+
+Fungsi kepadatan peluang (*PDF* sesuai notasi `RVG1.pdf` Hal. 10):
+
+$$
+f(x) = \begin{cases}
+\dfrac{\beta}{\alpha^\beta} x^{\beta - 1} e^{-(x/\alpha)^\beta}, & x \ge 0 \\
+0, & \text{lainnya}
+\end{cases}
+$$
+
+Langkah *Inverse Transformation* (`RVG1.pdf` Hal. 11):
+- **Step 1 (CDF):** $F(x) = 1 - e^{-(x/\alpha)^\beta}$ untuk $x \ge 0$
+- **Step 2:** $1 - e^{-(X/\alpha)^\beta} = R \implies e^{-(X/\alpha)^\beta} = 1 - R \implies \left(\frac{X}{\alpha}\right)^\beta = -\ln(1 - R)$
+- **Step 3:** diperoleh persamaan pembangkit variabel acak Weibull:
+
+$$
+X = \alpha \left[-\ln(1 - R)\right]^{1/\beta}
+$$
+
+- **Parameter yang digunakan:** $\alpha = 6$ (*scale parameter*) dan $\beta = 1.5$ (*shape parameter*), merujuk langsung pada contoh grafik `Weibull(1.5, 6)` di **halaman 12–13 `RVG1.pdf`** (mean teoritis $\mu = \alpha \cdot \Gamma(1 + 1/\beta) = 6 \cdot \Gamma(5/3) \approx 5.4165$).
 - **Rumus Excel (`Sheet2_InverseTransform` Kolom D):**
   ```excel
   =$B$11*(-LN(1-B15))^(1/$B$12)
@@ -464,13 +496,13 @@ Dua distribusi kontinu yang dipilih berdasarkan penjabaran pada **`RVG1.pdf` hal
 | 149 | `0.965607` | `168.4947` | `13.4864` |
 | 150 | `0.428513` | `27.9756` | `4.0740` |
 
-**Perbandingan Statistik Sampel ($n = 150$) terhadap Nilai Teoritis:**
+**Perbandingan Statistik Sampel** ($n = 150$) **terhadap Nilai Teoritis:**
 
 | Statistik | Eksponensial ($\lambda = 0.02$) | Weibull ($\alpha = 6, \beta = 1.5$) |
 | :--- | :---: | :---: |
 | Jumlah Sampel ($n$) | `150` | `150` |
-| **Rata-rata Sampel ($\bar{X}$)** | **`51.6915`** | **`5.5201`** |
-| **Mean Teoritis ($E[X]$)** | **`50.0000`** | **`5.4165`** |
+| **Rata-rata Sampel** ($\bar{X}$) | **`51.6915`** | **`5.5201`** |
+| **Mean Teoritis** ($E[X]$) | **`50.0000`** | **`5.4165`** |
 | Simpangan Baku Sampel ($S$) | `49.3645` | `3.7709` |
 | Nilai Minimum | `0.2309` | `0.1664` |
 | Nilai Maksimum | `256.4675` | `17.8454` |
