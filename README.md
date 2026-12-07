@@ -460,7 +460,11 @@ Dengan parameter ini, generator memiliki panjang siklus penuh $P = 65.536 \gg 15
   - Kolom `D` ($R_i$): `=C13/$B$10`
 - *Catatan:* Tabel ringkasan statistik (`F6:H12`) dan grafik pada kedua sheet merupakan analisis pendukung tambahan di luar tabel utama 150 sampel.
 
+![Parameter LCM pada Sheet 1](./Aktivitas_5/Screenshot%202026-12-07%20124351.png)
+
 #### 3. Cuplikan Hasil 150 Bilangan Acak & Verifikasi Statistik (`Sheet1_LCM`)
+
+![Tabel Hasil 150 Bilangan Acak LCM](./Aktivitas_5/Screenshot%202026-12-07%20124410.png)
 
 | Iterasi ($i$) | $X_{i-1}$ | $X_i = (25173 X_{i-1} + 13849) \bmod 65536$ | $R_i = X_i / 65536$ |
 | :-: | :-: | :-: | :-: |
@@ -477,6 +481,10 @@ Dengan parameter ini, generator memiliki panjang siklus penuh $P = 65.536 \gg 15
 **Evaluasi Sifat Keseragaman (`RNG1.pdf` Hal. 4):**
 - **Rata-rata sampel** ($\bar{R}$): `0.506435` (sangat dekat dengan nilai harapan teoritis $E(R) = \frac{1}{2} = 0.500000$)
 - **Variansi sampel** ($S^2$): `0.092969` (sangat dekat dengan variansi teoritis $V(R) = \frac{1}{12} \approx 0.083333$)
+
+![Ringkasan Statistik 150 Bilangan Acak Uniform](./Aktivitas_5/Screenshot%202026-12-07%20124418.png)
+
+![Plot 150 Bilangan Acak Uniform Metode LCM](./Aktivitas_5/Screenshot%202026-12-07%20124427.png)
 
 ---
 
@@ -539,7 +547,11 @@ $$
   =$B$11*(-LN(1-B15))^(1/$B$12)
   ```
 
+![Parameter Distribusi Eksponensial dan Weibull pada Sheet 2](./Aktivitas_5/Screenshot%202026-12-07%20124447.png)
+
 #### 3. Cuplikan Hasil 150 Random Variates & Verifikasi Statistik (`Sheet2_InverseTransform`)
+
+![Tabel Hasil 150 Random Variates Eksponensial dan Weibull](./Aktivitas_5/Screenshot%202026-12-07%20124454.png)
 
 | Iterasi ($i$) | $R_i$ (`Sheet1_LCM`) | Eksponensial ($\lambda = 0.02$) | Weibull ($\alpha = 6, \beta = 1.5$) |
 | :-: | :-: | :-: | :-: |
@@ -563,6 +575,10 @@ $$
 | Simpangan Baku Sampel ($S$) | `49.3645` | `3.7709` |
 | Nilai Minimum | `0.2309` | `0.1664` |
 | Nilai Maksimum | `256.4675` | `17.8454` |
+
+![Ringkasan Statistik 150 Random Variates](./Aktivitas_5/Screenshot%202026-12-07%20124459.png)
+
+![Grafik 150 Sampel Random Variate Eksponensial dan Weibull](./Aktivitas_5/Screenshot%202026-12-07%20124505.png)
 
 ### Kesimpulan (Aktivitas 5)
 
@@ -610,6 +626,8 @@ flowchart LR
 - Menggunakan formula Excel `=SMALL($B$7:$B$21, i)`, diperoleh urutan statistik terurut $x_{(1)} \le x_{(2)} \le \dots \le x_{(15)}$ (jam):
   `3.2, 6.5, 9.8, 13.5, 17.4, 22.1, 27.0, 33.2, 40.3, 48.3, 58.2, 70.2, 84.6, 101.9, 126.6`
 
+![Step 1 Data Collection dan Pengurutan Sampel pada Excel](./Aktivitas_6/Screenshot%202026-12-07%20123957.png)
+
 #### Step 2: Distribution Identification (EDA, Histogram, & Q-Q Plot)
 1. **Statistik Deskriptif (*Exploratory Data Analysis* / EDA, `Input_Modeling 2.pdf` Hal. 3 & `Input_Modeling 1.pdf` Slide 16):**
 
@@ -631,7 +649,7 @@ flowchart LR
    - `(70, 105]` jam: **3** observasi (`20.0%`)
    - `(105, 140]` jam: **1** observasi (`6.7%`)
 
-   Bentuk histogram menunjukkan kurva peluruhan monoton miring ke kanan (*J-shaped decay*) dengan konsentrasi tinggi pada durasi pendek dan ekor kanan memanjang. Selain itu, berdasarkan *Common Pitfall #2* pada **`Input_Modeling 2.pdf` Halaman 2**, distribusi simetris tak-terbatas seperti **Normal** tidak tepat digunakan untuk durasi tugas non-negatif karena menghasilkan peluang nilai negatif sebesar $P(X \lt 0) = 11.8\%$. Berdasarkan karakteristik fisik domain ($x \ge 0$), bentuk histogram, nilai $\text{CV} \approx 1.0$, serta kemudahan analisis model satu parameter (`Input_Modeling 1.pdf` Slide 13), kandidat utama yang dipilih adalah **Distribusi Eksponensial**.
+   Bentuk histogram menunjukkan kurva peluruhan monoton miring ke kanan (*J-shaped decay*) dengan konsentrasi tinggi pada durasi pendek dan ekor kanan memanjang. Selain itu, berdasarkan *Common Pitfall #2* pada **`Input_Modeling 2.pdf` Halaman 2**, distribusi simetris tak-terbatas seperti **Normal** tidak tepat digunakan untuk durasi tugas non-negatif karena menghasilkan peluang nilai negatif sebesar $P(X \lt 0) = 0.118$ (`11.8%`). Berdasarkan karakteristik fisik domain ($x \ge 0$), bentuk histogram, nilai $\text{CV} \approx 1.0$, serta kemudahan analisis model satu parameter (`Input_Modeling 1.pdf` Slide 13), kandidat utama yang dipilih adalah **Distribusi Eksponensial**.
 
 #### Step 3: Parameter Estimation (Maximum Likelihood Estimation / MLE)
 Berdasarkan **`Input_Modeling 1.pdf` (Slide 20)** dan **`Input_Modeling 2.pdf` (Halaman 4 & 5)**, estimator *Maximum Likelihood* (MLE) untuk parameter laju ($\lambda$) pada distribusi Eksponensial $f(x) = \lambda e^{-\lambda x}$ ($x \ge 0$) adalah kebalikan dari rata-rata sampel:
@@ -645,6 +663,8 @@ dengan rata-rata waktu penyelesaian (*mean parameter*) $\hat{\mu} = \bar{X} = 44
 $$
 F_0(x) = 1 - e^{-\hat{\lambda} x} = 1 - e^{-0.022631 x}, \qquad x \ge 0
 $$
+
+![Step 2 EDA, Histogram, dan Step 3 Estimasi Parameter MLE pada Excel](./Aktivitas_6/Screenshot%202026-12-07%20124019.png)
 
 #### Step 4: Goodness-of-Fit (GoF) Evaluation menggunakan Kolmogorov-Smirnov (K-S) Test
 1. **Alasan Pemilihan Uji Kolmogorov-Smirnov (dibandingkan Uji Chi-Square):**
@@ -685,7 +705,18 @@ $$
 
    - Untuk $n = 15$ pada taraf signifikansi $\alpha = 0.05$, nilai kritis tabel Kolmogorov-Smirnov adalah $D_{0.05, 15} = \mathbf{0.3376}$ (bahkan jika diuji terhadap batas kritis Lilliefors yang lebih ketat untuk parameter Eksponensial terestimasi, yaitu $0.2651$, nilai $0.0701$ tetap jauh lebih kecil).
    - Karena $D_{\text{calc}} (0.0701) \lt D_{\text{critical}} (0.3376)$, maka keputusannya adalah **Gagal Menolak** $H_0$ (*Fail to Reject* $H_0$).
+
+![Step 4 Perhitungan Uji Kolmogorov-Smirnov dan Keputusan Hipotesis pada Excel](./Aktivitas_6/Screenshot%202026-12-07%20124040.png)
+
+![Visualisasi Histogram, Kurva CDF Empiris vs Eksponensial, dan Q-Q Plot](./Aktivitas_6/Screenshot%202026-12-07%20124119.png)
+
    - Pada sheet pendukung `Candidate_Comparison` di `Activity6.xlsx`, dilakukan pula evaluasi K-S terhadap keluarga distribusi alternatif dari materi (`Weibull` dengan $\hat{\beta} = 1.1948, \hat{\alpha} = 46.9409$ menghasilkan $D_{\text{calc}} = 0.0701$ namun membutuhkan estimasi numerik iteratif 2 parameter dan $\hat{\beta} \approx 1$ pada dasarnya mereduksi ke Eksponensial; `Lognormal` menghasilkan $D_{\text{calc}} = 0.0896$; `Normal` menghasilkan $D_{\text{calc}} = 0.1491$ dan melanggar batas non-negatif; `Uniform` menghasilkan $D_{\text{calc}} = 0.3012$). Dengan demikian, **Distribusi Eksponensial** adalah model input terbaik dan paling parsimonius.
+
+![Ringkasan Perbandingan K-S Kandidat Distribusi pada Sheet 2](./Aktivitas_6/Screenshot%202026-12-07%20124226.png)
+
+![Detail Perhitungan K-S Distribusi Weibull](./Aktivitas_6/Screenshot%202026-12-07%20124234.png)
+
+![Detail Perhitungan K-S Distribusi Lognormal, Normal, dan Uniform](./Aktivitas_6/Screenshot%202026-12-07%20124241.png)
 
 ### Kesimpulan (Activity 6)
 
