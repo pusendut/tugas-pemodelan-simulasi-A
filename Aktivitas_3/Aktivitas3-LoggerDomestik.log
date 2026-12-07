@@ -1,40 +1,51 @@
-Aktivitas3-LoggerDomestik.log
+Simulation	SoftwareName	JaamSim	-
+Simulation	SoftwareVersion	2026-09	-
+Simulation	ConfigurationFile	D:\Download\PEMSIM TUGAS\Aktivitas_3\Aktivitas3.cfg	-
+Simulation	ScenarioNumber	1.0	-
+Simulation	ScenarioIndex	{1}	-
+Simulation	ReplicationNumber	1.0	-
+Simulation	RunNumber	1.0	-
+Simulation	RunIndex	{1}	-
+Simulation	PresentTimeAndDate	Dec 07, 2026 09:19	-
+Simulation	PresentSimulationTime	0.0	h
+Simulation	RunDuration	3.0	h
+Simulation	InitializationDuration	0.0	h
 
-Simulation.RunDuration	{ 3.0 h }
-
-this.SimTime	this.obj	this.obj.TotalTime
-[s]		[s]
-
-993.9469	Penumpang1	948.7839
-1488.4469	Penumpang2	1381.7491
-1630.5660	Penumpang4	1283.3807
-1756.1175	Penumpang5	1355.7607
-2248.0045	Penumpang6	1781.2546
-2579.9705	Penumpang7	2097.9093
-2853.8359	Penumpang8	2317.9808
-3036.8253	Penumpang9	2426.4251
-3164.4588	Penumpang13	2394.2808
-3392.9071	Penumpang10	2664.3875
-3685.1300	Penumpang11	2949.1965
-3872.2657	Penumpang12	3109.2162
-4120.6262	Penumpang14	3226.0336
-4658.6781	Penumpang15	3675.4102
-4934.8640	Penumpang17	3646.2733
-5304.4038	Penumpang19	3685.3179
-5934.5779	Penumpang21	4230.9408
-6245.9116	Penumpang24	4480.1673
-6398.6857	Penumpang22	4693.9150
-6792.2376	Penumpang20	5101.4536
-7069.9161	Penumpang28	5218.5204
-7311.3302	Penumpang27	5506.6969
-7467.3622	Penumpang23	5706.2227
-8024.1449	Penumpang26	6221.8024
-8132.1753	Penumpang29	6237.2220
-8293.9734	Penumpang31	6205.5192
-8629.4736	Penumpang30	6595.9303
-8912.7520	Penumpang33	6695.6611
-9479.4808	Penumpang36	7110.6462
-9700.9366	Penumpang35	7356.5486
-10087.4917	Penumpang37	7264.4584
-10425.8787	Penumpang39	7056.7608
-10655.6966	Penumpang41	7165.8969
+this.SimTime/1[h]	this.obj
+0.26867106166666666	KedatanganPenumpang_1
+0.3189213558333333	KedatanganPenumpang_2
+0.4440146969444444	KedatanganPenumpang_3
+0.4610951277777778	KedatanganPenumpang_4
+0.5103057663888889	KedatanganPenumpang_5
+0.5520616527777777	KedatanganPenumpang_6
+0.6862459494444444	KedatanganPenumpang_8
+0.7851551788888889	KedatanganPenumpang_9
+0.8710831702777777	KedatanganPenumpang_10
+0.9571885247222222	KedatanganPenumpang_11
+1.0074523983333332	KedatanganPenumpang_12
+1.0750026066666667	KedatanganPenumpang_13
+1.158017438611111	KedatanganPenumpang_14
+1.2293116788888887	KedatanganPenumpang_15
+1.2858717702777778	KedatanganPenumpang_16
+1.3007655008333334	KedatanganPenumpang_17
+1.3745349194444445	KedatanganPenumpang_18
+1.4183365780555555	KedatanganPenumpang_19
+1.574180592222222	KedatanganPenumpang_20
+1.6754319352777778	KedatanganPenumpang_21
+1.8012932838888889	KedatanganPenumpang_22
+1.8673775222222222	KedatanganPenumpang_23
+1.974431278333333	KedatanganPenumpang_25
+2.028849152222222	KedatanganPenumpang_26
+2.1312597947222223	KedatanganPenumpang_27
+2.155089111388889	KedatanganPenumpang_28
+2.2382566416666667	KedatanganPenumpang_30
+2.353339237777778	KedatanganPenumpang_31
+2.3788635244444443	KedatanganPenumpang_32
+2.4423153191666667	KedatanganPenumpang_33
+2.541771329722222	KedatanganPenumpang_34
+2.655620876944444	KedatanganPenumpang_35
+2.678889190833333	KedatanganPenumpang_36
+2.762856561944444	KedatanganPenumpang_37
+2.7970017202777777	KedatanganPenumpang_38
+2.8565940702777777	KedatanganPenumpang_39
+2.900661421111111	KedatanganPenumpang_40

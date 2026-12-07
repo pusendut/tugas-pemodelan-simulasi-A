@@ -1,14 +1,18 @@
-Aktivitas3-LoggerInternasional.log
+Simulation	SoftwareName	JaamSim	-
+Simulation	SoftwareVersion	2026-09	-
+Simulation	ConfigurationFile	D:\Download\PEMSIM TUGAS\Aktivitas_3\Aktivitas3.cfg	-
+Simulation	ScenarioNumber	1.0	-
+Simulation	ScenarioIndex	{1}	-
+Simulation	ReplicationNumber	1.0	-
+Simulation	RunNumber	1.0	-
+Simulation	RunIndex	{1}	-
+Simulation	PresentTimeAndDate	Dec 07, 2026 09:19	-
+Simulation	PresentSimulationTime	0.0	h
+Simulation	RunDuration	3.0	h
+Simulation	InitializationDuration	0.0	h
 
-Simulation.RunDuration	{ 3.0 h }
-
-this.SimTime	this.obj	this.obj.TotalTime
-[s]		[s]
-
-1909.4016	Penumpang3	1609.2191
-4834.6627	Penumpang16	3848.1860
-5660.3655	Penumpang18	4120.8616
-6647.8915	Penumpang25	4866.3238
-8785.9486	Penumpang32	6620.8097
-9112.0938	Penumpang34	6813.5499
-10138.7616	Penumpang38	6907.1884
+this.SimTime/1[h]	this.obj
+0.5872313305555554	KedatanganPenumpang_7
+1.9375927994444444	KedatanganPenumpang_24
+2.2090877966666667	KedatanganPenumpang_29
+2.9622885408333333	KedatanganPenumpang_41

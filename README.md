@@ -40,15 +40,18 @@ Repositori ini berisi pengerjaan lengkap **5 aktivitas tugas** mata kuliah **Pem
 ```text
 tugas-pemodelan-simulasi-A/
 ├── Aktivitas_2/
-│   └── Activity2.cfg                        # Model JaamSim Aktivitas 2
+│   ├── Activity2.cfg                        # Model JaamSim Aktivitas 2
+│   └── aktivitas2_jaamsim.jpg               # Tangkapan layar simulasi Aktivitas 2 di JaamSim
 ├── Aktivitas_3/
 │   ├── Aktivitas3.cfg                       # Model JaamSim Aktivitas 3
 │   ├── Aktivitas3-LoggerDomestik.log        # Log entitas penumpang domestik
-│   └── Aktivitas3-LoggerInternasional.log   # Log entitas penumpang internasional
+│   ├── Aktivitas3-LoggerInternasional.log   # Log entitas penumpang internasional
+│   └── aktivitas3_jaamsim.jpg               # Tangkapan layar simulasi Aktivitas 3 di JaamSim
 ├── Aktivitas_4/
 │   ├── Aktivitas4.cfg                       # Model JaamSim Aktivitas 4
 │   ├── Aktivitas4-EntityLogger1.log         # Log kodePenumpang = 1 (Domestik)
-│   └── Aktivitas4-EntityLogger2.log         # Log kodePenumpang = 2 (Internasional)
+│   ├── Aktivitas4-EntityLogger2.log         # Log kodePenumpang = 2 (Internasional)
+│   └── aktivitas4_jaamsim.jpg               # Tangkapan layar simulasi Aktivitas 4 di JaamSim
 ├── Aktivitas_5/
 │   ├── Aktivitas5.xlsx                      # Workbook Excel RNG (LCM) & RVG (Inverse Transform)
 │   └── generate_aktivitas5.py               # Skrip pembangkit & verifikasi statistik Aktivitas 5
@@ -82,6 +85,10 @@ Mengembangkan satu model JaamSim dari Tugas 1 yang telah dibuat anggota kelompok
 ---
 
 ### Jawaban & Pembahasan (Aktivitas 2)
+
+#### Tampilan Hasil Simulasi pada JaamSim
+
+![Simulasi Keberangkatan Penumpang Bandara - Aktivitas 2](./Aktivitas_2/aktivitas2_jaamsim.jpg)
 
 #### 1. Diagram Alur Model JaamSim
 
@@ -215,6 +222,10 @@ Memodifikasi model dari Aktivitas 2 untuk memodelkan pemisahan ruang tunggu penu
 
 ### Jawaban & Pembahasan (Aktivitas 3)
 
+#### Tampilan Hasil Simulasi pada JaamSim
+
+![Simulasi Keberangkatan Penumpang Bandara - Aktivitas 3](./Aktivitas_3/aktivitas3_jaamsim.jpg)
+
 #### 1. Diagram Alur Percabangan Aktivitas 3
 
 ```mermaid
@@ -312,6 +323,10 @@ Memodifikasi model dari Aktivitas 3 dengan **tujuan bisnis yang sama namun mekan
 ---
 
 ### Jawaban & Pembahasan (Aktivitas 4)
+
+#### Tampilan Hasil Simulasi pada JaamSim
+
+![Simulasi Keberangkatan Penumpang Bandara - Aktivitas 4](./Aktivitas_4/aktivitas4_jaamsim.jpg)
 
 #### 1. Diagram Alur Berbasis Atribut Entitas
 
