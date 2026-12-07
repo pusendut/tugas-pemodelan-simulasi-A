@@ -266,32 +266,28 @@ LoggerDomestik NextComponent { RuangTungguDomestik }
 LoggerInternasional NextComponent { RuangTungguInternasional }
 ```
 
-#### 4. Ringkasan Hasil Log Simulasi (`RunDuration = 3 h`)
-Dari simulasi selama `3 jam` (`10.800 detik`), tercatat **40 penumpang** yang telah menyelesaikan seluruh tahapan hingga masuk ruang tunggu:
-- **Domestik (`Aktivitas3-LoggerDomestik.log`):** 33 penumpang (`82.5%`)
-- **Internasional (`Aktivitas3-LoggerInternasional.log`):** 7 penumpang (`17.5%`)
+#### 4. Ringkasan Hasil Log Simulasi (`RunDuration = 3 h` pada JaamSim 2026-09)
+Dari simulasi selama `3 jam` pada JaamSim, tercatat **41 penumpang** yang telah menyelesaikan seluruh tahapan hingga masuk ruang tunggu:
+- **Domestik (`Aktivitas3-LoggerDomestik.log`):** 37 penumpang (`90.2%`)
+- **Internasional (`Aktivitas3-LoggerInternasional.log`):** 4 penumpang (`9.8%`)
 
 Contoh cuplikan isi `Aktivitas3-LoggerDomestik.log`:
 ```text
-this.SimTime	this.obj	this.obj.TotalTime
-[s]		[s]
-
-993.9469	Penumpang1	948.7839
-1488.4469	Penumpang2	1381.7491
-1630.5660	Penumpang4	1283.3807
-1756.1175	Penumpang5	1355.7607
-2248.0045	Penumpang6	1781.2546
+this.SimTime/1[h]	this.obj
+0.26867106166666666	KedatanganPenumpang_1
+0.3189213558333333	KedatanganPenumpang_2
+0.4440146969444444	KedatanganPenumpang_3
+0.4610951277777778	KedatanganPenumpang_4
+0.5103057663888889	KedatanganPenumpang_5
 ```
 
-Contoh cuplikan isi `Aktivitas3-LoggerInternasional.log`:
+Isi data `Aktivitas3-LoggerInternasional.log`:
 ```text
-this.SimTime	this.obj	this.obj.TotalTime
-[s]		[s]
-
-1909.4016	Penumpang3	1609.2191
-4834.6627	Penumpang16	3848.1860
-5660.3655	Penumpang18	4120.8616
-6647.8915	Penumpang25	4866.3238
+this.SimTime/1[h]	this.obj
+0.5872313305555554	KedatanganPenumpang_7
+1.9375927994444444	KedatanganPenumpang_24
+2.2090877966666667	KedatanganPenumpang_29
+2.9622885408333333	KedatanganPenumpang_41
 ```
 
 ### Kesimpulan (Aktivitas 3)
@@ -381,37 +377,31 @@ EntityLogger2 DataSource { { 'this.obj.kodePenumpang' } }
 ```
 
 #### 4. Hasil Pencatatan Log (`Aktivitas4-EntityLogger1.log` & `Aktivitas4-EntityLogger2.log`)
-Pada simulasi berdurasi `3 jam` (`10.800 detik`), sebanyak **41 penumpang** tercatat masuk ruang tunggu dengan proporsi **36 penumpang domestik (`87.8%`)** dan **5 penumpang internasional (`12.2%`)**, sesuai ekspektasi probabilitas teoritis `90% : 10%`.
+Pada simulasi berdurasi `3 jam` di JaamSim (`2026-09`), sebanyak **41 penumpang** tercatat masuk ruang tunggu dengan proporsi **37 penumpang domestik (`90.2%`)** dan **4 penumpang internasional (`9.8%`)**, sangat presisi terhadap probabilitas teoritis `90% : 10%`.
 
-Cuplikan `Aktivitas4-EntityLogger1.log` (Domestik, seluruh baris bernilai `kodePenumpang = 1`):
+Cuplikan `Aktivitas4-EntityLogger1.log` (Domestik, seluruh baris bernilai `kodePenumpang = 1.0`):
 ```text
-this.SimTime	this.obj	this.obj.TotalTime	this.obj.kodePenumpang
-[s]		[s]	
-
-1103.6031	Penumpang1	1083.4093	1
-1266.7719	Penumpang2	1238.4118	1
-1367.7511	Penumpang3	1301.5701	1
-1638.9264	Penumpang5	1554.9543	1
-1920.4207	Penumpang4	1841.6108	1
+this.SimTime/1[h]	this.obj	this.obj.kodePenumpang
+0.26867106166666666	KedatanganPenumpang_1	1.0
+0.3189213558333333	KedatanganPenumpang_2	1.0
+0.4440146969444444	KedatanganPenumpang_3	1.0
+0.4610951277777778	KedatanganPenumpang_4	1.0
+0.5103057663888889	KedatanganPenumpang_5	1.0
 ```
-*(Catatan: `Penumpang5` tiba sedikit lebih awal dari `Penumpang4` karena variasi acak waktu berjalan pada koridor `EntityConveyor` berdistribusi segitiga).*
 
-Isi lengkap `Aktivitas4-EntityLogger2.log` (Internasional, seluruh baris bernilai `kodePenumpang = 2`):
+Isi data `Aktivitas4-EntityLogger2.log` (Internasional, seluruh baris bernilai `kodePenumpang = 2.0`):
 ```text
-this.SimTime	this.obj	this.obj.TotalTime	this.obj.kodePenumpang
-[s]		[s]	
-
-3033.4466	Penumpang12	2393.0709	2
-3953.8103	Penumpang13	3299.2188	2
-6583.9079	Penumpang26	4802.3464	2
-7238.3495	Penumpang25	5463.5913	2
-8282.3570	Penumpang31	6231.7392	2
+this.SimTime/1[h]	this.obj	this.obj.kodePenumpang
+0.5872313305555554	KedatanganPenumpang_7	2.0
+1.9375927994444444	KedatanganPenumpang_24	2.0
+2.2090877966666667	KedatanganPenumpang_29	2.0
+2.9622885408333333	KedatanganPenumpang_41	2.0
 ```
 
 ### Kesimpulan (Aktivitas 4)
 
 1. Pendekatan berbasis atribut entitas `kodePenumpang` pada `SimEntity` yang diisi menggunakan objek `Assign` (`this.obj.kodePenumpang = [DiscreteDistribution2].Value`) memberikan fleksibilitas pemodelan yang lebih tinggi dibandingkan percabangan langsung pada Aktivitas 3, karena informasi jenis penerbangan melekat pada masing-masing entitas sejak awal memasuki sistem hingga keluar menuju ruang tunggu.
-2. Pemilahan aliran pada objek `Branch` menggunakan ekspresi `'this.obj.kodePenumpang'` serta perekaman `DataSource` pada `EntityLogger1` dan `EntityLogger2` berhasil memisahkan dan memverifikasi data penumpang domestik (`kodePenumpang = 1`, `87,8%`) dan internasional (`kodePenumpang = 2`, `12,2%`) secara konsisten terhadap proporsi teoritis `90% : 10%`.
+2. Pemilahan aliran pada objek `Branch` menggunakan ekspresi `'this.obj.kodePenumpang'` serta perekaman `DataSource` pada `EntityLogger1` dan `EntityLogger2` berhasil memisahkan dan memverifikasi data penumpang domestik (`kodePenumpang = 1.0`, `90,2%`) dan internasional (`kodePenumpang = 2.0`, `9,8%`) secara konsisten terhadap proporsi teoritis `90% : 10%`.
 
 ---
 
