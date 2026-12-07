@@ -8,19 +8,19 @@ from openpyxl.chart import LineChart, BarChart, Reference
 def build_aktivitas5_excel(output_path: str) -> None:
     wb = openpyxl.Workbook()
 
-    # Styling palette
-    title_font = Font(name="Calibri", size=10, bold=True, color="1F4E78")
+    # Styling palette (plain cells, gray table headers only)
+    title_font = Font(name="Calibri", size=10, bold=True, color="000000")
     member_font = Font(name="Calibri", size=9, bold=False, color="000000")
-    section_font = Font(name="Calibri", size=11, bold=True, color="1F4E78")
-    header_font = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
-    bold_font = Font(name="Calibri", size=11, bold=True)
-    regular_font = Font(name="Calibri", size=11)
+    section_font = Font(name="Calibri", size=11, bold=True, color="000000")
+    header_font = Font(name="Calibri", size=11, bold=True, color="000000")
+    bold_font = Font(name="Calibri", size=11, bold=True, color="000000")
+    regular_font = Font(name="Calibri", size=11, color="000000")
 
-    header_fill = PatternFill(start_color="1F4E78", end_color="1F4E78", fill_type="solid")
-    sub_fill = PatternFill(start_color="D9E1F2", end_color="D9E1F2", fill_type="solid")
-    zebra_fill = PatternFill(start_color="F9FAFC", end_color="F9FAFC", fill_type="solid")
+    header_fill = PatternFill(start_color="D9D9D9", end_color="D9D9D9", fill_type="solid")
+    sub_fill = PatternFill(fill_type=None)
+    zebra_fill = PatternFill(fill_type=None)
 
-    thin_side = Side(style="thin", color="BFBFBF")
+    thin_side = Side(style="thin", color="808080")
     thin_border = Border(left=thin_side, right=thin_side, top=thin_side, bottom=thin_side)
 
     center = Alignment(horizontal="center", vertical="center", wrap_text=True)
@@ -144,7 +144,7 @@ def build_aktivitas5_excel(output_path: str) -> None:
     # Line chart of 150 uniform random numbers R_i
     chart1 = LineChart()
     chart1.title = "Plot 150 Bilangan Acak Uniform R_i (Metode LCM)"
-    chart1.style = 10
+    chart1.style = 2
     chart1.y_axis.title = "R_i"
     chart1.x_axis.title = "Iterasi (i)"
     chart1.y_axis.scaling.min = 0.0
@@ -295,7 +295,7 @@ def build_aktivitas5_excel(output_path: str) -> None:
     # Add charts for Exponential and Weibull variates
     chart_exp = LineChart()
     chart_exp.title = "150 Sampel Random Variate Eksponensial (lambda = 0.02)"
-    chart_exp.style = 12
+    chart_exp.style = 2
     chart_exp.y_axis.title = "X_i (Eksponensial)"
     chart_exp.x_axis.title = "Iterasi (i)"
     chart_exp.add_data(Reference(ws2, min_col=3, min_row=14, max_row=164), titles_from_data=True)
@@ -307,7 +307,7 @@ def build_aktivitas5_excel(output_path: str) -> None:
 
     chart_wei = LineChart()
     chart_wei.title = "150 Sampel Random Variate Weibull (alpha = 6, beta = 1.5)"
-    chart_wei.style = 13
+    chart_wei.style = 2
     chart_wei.y_axis.title = "X_i (Weibull)"
     chart_wei.x_axis.title = "Iterasi (i)"
     chart_wei.add_data(Reference(ws2, min_col=4, min_row=14, max_row=164), titles_from_data=True)
