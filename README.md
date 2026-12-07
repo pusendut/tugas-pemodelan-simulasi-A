@@ -1,6 +1,6 @@
 # Tugas Pemodelan dan Simulasi (A)
 
-Repositori ini berisi pengerjaan lengkap **5 aktivitas tugas** mata kuliah **Pemodelan dan Simulasi (Kelas A)** Departemen Teknik Informatika, FTEIC, Institut Teknologi Sepuluh Nopember (ITS), meliputi **Aktivitas 2, Aktivitas 3, Aktivitas 4** (menggunakan simulator kejadian diskrit **JaamSim**) serta **Aktivitas 5 dan Activity 6** (menggunakan **Microsoft Excel** untuk *Random Number Generation*, *Random Variate Generation*, dan *Input Modeling*).
+Repositori ini berisi hasil pengerjaan **5 aktivitas tugas** mata kuliah **Pemodelan dan Simulasi (Kelas A)**, Departemen Teknik Informatika, FTEIC, Institut Teknologi Sepuluh Nopember (ITS). Materinya mencakup **Aktivitas 2, Aktivitas 3, dan Aktivitas 4** menggunakan simulator kejadian diskrit **JaamSim**, serta **Aktivitas 5 dan Activity 6** menggunakan **Microsoft Excel** untuk *Random Number Generation*, *Random Variate Generation*, dan *Input Modeling*.
 
 ---
 
@@ -65,11 +65,9 @@ tugas-pemodelan-simulasi-A/
 
 ## Aktivitas 2: Simulasi Alur Keberangkatan Penumpang Bandara
 
-> **File Jawaban:** [`Aktivitas_2/Activity2.cfg`](./Aktivitas_2/Activity2.cfg)
-
 ### Penjelasan Tugas (Aktivitas 2)
 
-Mengembangkan satu model JaamSim dari Tugas 1 yang telah dibuat anggota kelompok agar dapat memodelkan proses keberangkatan penumpang di gedung bandara sesuai redaksi soal berikut:
+Pada aktivitas ini, model JaamSim dari Tugas 1 dikembangkan untuk menyimulasikan alur keberangkatan penumpang di gedung bandara dengan ketentuan berikut:
 1. Seorang penumpang memasuki pintu masuk gedung bandara (**waktu antar-kedatangan berdistribusi eksponensial** dengan rata-rata **75 detik**).
 2. Berjalan menuju loket *check-in* (**distribusi segitiga** dengan nilai minimum **100 detik**, rata-rata **160 detik**, dan maksimum **350 detik**).
 3. Dilayani oleh petugas *check-in* (**distribusi normal** dengan rata-rata **240 detik** dan deviasi standar **100 detik**).
@@ -86,7 +84,7 @@ Mengembangkan satu model JaamSim dari Tugas 1 yang telah dibuat anggota kelompok
 
 ### Jawaban & Pembahasan (Aktivitas 2)
 
-#### Tampilan Hasil Simulasi pada JaamSim
+#### Tampilan Simulasi di JaamSim
 
 ![Simulasi Keberangkatan Penumpang Bandara - Aktivitas 2](./Aktivitas_2/aktivitas2_jaamsim.png)
 
@@ -97,13 +95,12 @@ flowchart LR
     G["KedatanganPenumpang<br/>(EntityGenerator)<br/>Exp(Mean = 75 s)"] --> W1["JalanKeCheckIn<br/>(EntityConveyor)<br/>Tri(100, 160, 350 s)"]
     W1 --> Q1["AntreanCheckIn + LoketCheckIn<br/>(Queue + Server)<br/>Norm(240, 100 s)"]
     Q1 --> W2["JalanKeIdentitas<br/>(EntityConveyor)<br/>Tri(100, 160, 350 s)"]
-    W2 --> Q2["AntreanIdentitas + PemeriksaanIdentitas<br/>(Queue + Server)<br/>Asumsi: 45 s*"]
-    Q2 --> W3["JalanKeKeamanan<br/>(EntityConveyor)<br/>Asumsi: 60 s*"]
-    W3 --> Q3["AntreanKeamanan + PemeriksaanKeamanan<br/>(Queue + Server)<br/>Norm(100, 30 s)*"]
+    W2 --> Q2["AntreanIdentitas + PemeriksaanIdentitas<br/>(Queue + Server)<br/>Asumsi: 45 s"]
+    Q2 --> W3["JalanKeKeamanan<br/>(EntityConveyor)<br/>Asumsi: 60 s"]
+    W3 --> Q3["AntreanKeamanan + PemeriksaanKeamanan<br/>(Queue + Server)<br/>Norm(100, 30 s)"]
     Q3 --> W4["JalanKeRuangTunggu<br/>(EntityConveyor)<br/>Tri(100, 160, 350 s)"]
     W4 --> S["RuangTunggu<br/>(EntitySink)"]
 ```
-*\*Keterangan tanda bintang (`*`): lihat bagian **Ketidakjelasan Instruksi & Asumsi Sementara** pada subbab 3 di bawah.*
 
 #### 2. Pemetaan Objek & Distribusi Probabilitas pada JaamSim
 
@@ -118,49 +115,41 @@ flowchart LR
 | Distribusi Check-In | `DistCheckIn` | `NormalDistribution` | `Mean { 240 s }`, `StandardDeviation { 100 s }`, `MinValue { 0 s }` | Ketentuan Tugas (`240 ± 100 s`) + batas `>= 0 s` |
 | Koridor ke Pemeriksaan ID | `JalanKeIdentitas` | `EntityConveyor` | `TravelTime { DistJalanIdentitas }` | Ketentuan Tugas |
 | Distribusi Jalan 2 | `DistJalanIdentitas` | `TriangularDistribution` | `MinValue { 100 s }`, `Mode { 160 s }`, `MaxValue { 350 s }` | Ketentuan Tugas (`160 s` sbg `Mode`) |
-| Pemeriksaan Identitas | `PemeriksaanIdentitas` | `Server` + `Queue` (`AntreanIdentitas`) | `WaitQueue { AntreanIdentitas }`, `ServiceTime { 45 s }` | Server + antrean: Ketentuan Tugas; `45 s`: **Asumsi Sementara** |
-| Koridor ke Keamanan | `JalanKeKeamanan` | `EntityConveyor` | `TravelTime { 60 s }` | **Asumsi Sementara** (lihat subbab 3) |
-| Pemeriksaan Keamanan | `PemeriksaanKeamanan` | `Server` + `Queue` (`AntreanKeamanan`) | `WaitQueue { AntreanKeamanan }`, `ServiceTime { DistKeamanan }` | Server + antrean: Ketentuan Tugas; penempatan `DistKeamanan`: **Asumsi Sementara** |
+| Pemeriksaan Identitas | `PemeriksaanIdentitas` | `Server` + `Queue` (`AntreanIdentitas`) | `WaitQueue { AntreanIdentitas }`, `ServiceTime { 45 s }` | Server + antrean: Ketentuan Tugas; `45 s`: Asumsi pemodelan |
+| Koridor ke Keamanan | `JalanKeKeamanan` | `EntityConveyor` | `TravelTime { 60 s }` | Asumsi pemodelan |
+| Pemeriksaan Keamanan | `PemeriksaanKeamanan` | `Server` + `Queue` (`AntreanKeamanan`) | `WaitQueue { AntreanKeamanan }`, `ServiceTime { DistKeamanan }` | Server + antrean: Ketentuan Tugas; penempatan `DistKeamanan`: Asumsi pemodelan |
 | Distribusi Normal Keamanan | `DistKeamanan` | `NormalDistribution` | `Mean { 100 s }`, `StandardDeviation { 30 s }`, `MinValue { 0 s }` | Parameter `100 ± 30 s`: Ketentuan Tugas + batas `>= 0 s` |
 | Koridor ke Ruang Tunggu | `JalanKeRuangTunggu` | `EntityConveyor` | `TravelTime { DistJalanRuangTunggu }` | Ketentuan Tugas |
 | Distribusi Jalan 3 | `DistJalanRuangTunggu` | `TriangularDistribution` | `MinValue { 100 s }`, `Mode { 160 s }`, `MaxValue { 350 s }` | Ketentuan Tugas (`160 s` sbg `Mode`) |
 | Ruang Tunggu | `RuangTunggu` | `EntitySink` | Akhir proses simulasi | Ketentuan Tugas |
 
-#### 3. Ketidakjelasan Instruksi & Asumsi Pemodelan Sementara (Pemeriksaan Identitas & Keamanan)
-Terdapat ketidakjelasan pada redaksi soal Aktivitas 2 terkait waktu proses di area pemeriksaan identitas dan area pemeriksaan keamanan:
-- **Redaksi narasi soal** menyebutkan *"berjalan menuju area pemeriksaan identitas (distribusi segitiga 100, 160, 350 detik), berjalan menuju area pemeriksaan keamanan (distribusi normal dengan rata-rata 100 detik dan deviasi standar 30 detik)"*, tanpa menyebutkan angka waktu pelayanan eksplisit untuk petugas pemeriksa identitas maupun petugas pemeriksa keamanan.
-- Di sisi lain, **Catatan resmi tugas** secara tegas mengharuskan adanya **1 area pemeriksaan identitas (1 petugas + antrean)** dan **1 area pemeriksaan keamanan (1 petugas + antrean)** karena model Aktivitas 2 merupakan pengembangan dari model kelompok pada **Tugas 1**.
-- Oleh karena itu, perlu ditegaskan bahwa:
-  1. Nilai **`ServiceTime { 45 s }`** pada `PemeriksaanIdentitas` dan **`TravelTime { 60 s }`** pada `JalanKeKeamanan` **bukan parameter resmi dari instruksi dosen**, melainkan nilai *placeholder* sementara agar objek `Server` dan `EntityConveyor` tetap berjalan sesuai struktur satu petugas dan satu antrean per area.
-  2. Penempatan `DistKeamanan` (`NormalDistribution` mean `100 s`, standar deviasi `30 s`) pada `PemeriksaanKeamanan` (bukan pada `JalanKeKeamanan`) juga masih merupakan **interpretasi sementara** yang menunggu konfirmasi parameter awal Tugas 1 kelompok atau klarifikasi dosen.
-
-#### 4. Koreksi & Penjelasan Parameter Distribusi Segitiga (`TriangularDistribution`)
-- Pada redaksi soal tertulis *"distribusi segitiga dengan nilai minimum 100 detik, rata-rata 160 detik, dan maksimum 350 detik"*.
+#### 3. Penyesuaian Parameter Distribusi Segitiga (`TriangularDistribution`)
+- Pada soal tertulis *"distribusi segitiga dengan nilai minimum 100 detik, rata-rata 160 detik, dan maksimum 350 detik"*.
 - Secara matematis, rata-rata (*mean*) dari distribusi segitiga dengan batas minimum $a$, modus $c$ ($a \le c \le b$), dan maksimum $b$ adalah:
 
 $$
 \mu = \frac{a + c + b}{3}
 $$
 
-- Untuk $a = 100\text{ detik}$ dan $b = 350\text{ detik}$, nilai rata-rata terkecil yang mungkin (saat $c = 100\text{ detik}$) adalah $\frac{100 + 100 + 350}{3} = 183,33\text{ detik}$ (agar $\mu = 160\text{ detik}$ diperlukan $c = 30\text{ detik} \lt a$, yang tidak valid).
-- Selain itu, objek **`TriangularDistribution` pada JaamSim** menggunakan tiga parameter input **`MinValue`**, **`Mode`**, dan **`MaxValue`** (bukan `Mean`).
-- Oleh sebab itu, angka **`160 detik`** bukan merupakan *mean* sekaligus *mode*, melainkan **diperlakukan sebagai modus (`Mode = 160 s`)** dengan konfigurasi:
+- Untuk $a = 100\text{ detik}$ dan $b = 350\text{ detik}$, rata-rata terkecil yang mungkin terjadi (saat $c = 100\text{ detik}$) adalah $\frac{100 + 100 + 350}{3} = 183,33\text{ detik}$. Artinya, agar $\mu = 160\text{ detik}$, dibutuhkan $c = 30\text{ detik} \lt a$, yang secara matematis tidak valid.
+- Selain itu, objek **`TriangularDistribution` di JaamSim** menggunakan tiga parameter input: **`MinValue`**, **`Mode`**, dan **`MaxValue`** (bukan `Mean`).
+- Karena itu, angka **`160 detik`** digunakan sebagai nilai modus (**`Mode = 160 s`**) dengan konfigurasi:
   - `MinValue = 100 s`
   - `Mode = 160 s`
   - `MaxValue = 350 s`
-- Dengan parameter tersebut, **mean aktual** dari distribusi segitiga yang dijalankan oleh JaamSim adalah:
+- Dengan konfigurasi tersebut, **rata-rata aktual** dari distribusi segitiga yang dijalankan di JaamSim adalah:
 
 $$
 \mu_{\text{aktual}} = \frac{100 + 160 + 350}{3} = \frac{610}{3} \approx 203,33\text{ detik}
 $$
 
-#### 5. Pengaturan Teknis & Analisis Tambahan (Di Luar Ketentuan Eksplisit Tugas)
-Bagian berikut merupakan pengaturan pengaman simulasi serta analisis antrean tambahan (bukan syarat eksplisit dari soal):
-1. **Batas Bawah `MinValue { 0 s }` pada `NormalDistribution`:** Pada `DistCheckIn` ($\mu = 240\text{ s}, \sigma = 100\text{ s}$), distribusi normal murni memiliki peluang nilai negatif sebesar $P(X \lt 0) = \Phi(-2.4) \approx 0.0082$ (`0.82%`). Penambahan `MinValue { 0 s }` berfungsi mencegah *runtime error* waktu negatif di JaamSim.
-2. **Durasi Simulasi (`RunDuration { 3 h }`):** Ditambahkan agar eksekusi simulasi dan perekaman file `.log` berhenti otomatis setelah `3 jam` waktu simulasi (`10.800 detik`).
-3. **Analisis Antrean (*Bottleneck*):** Laju kedatangan penumpang rata-rata adalah $\lambda = \frac{1}{75}\text{ penumpang/detik}$ ($48\text{ penumpang/jam}$), sedangkan kapasitas 1 loket *check-in* adalah $\mu_1 = \frac{1}{240}\text{ penumpang/detik}$ ($15\text{ penumpang/jam}$). Karena $\rho_1 = \frac{\lambda}{\mu_1} = 3.2 \gt 1$, antrean terpanjang terbentuk pada `AntreanCheckIn`.
+#### 4. Pengaturan Tambahan & Analisis Antrean
+Selain ketentuan utama dari soal, ada beberapa pengaturan pengaman dan analisis tambahan yang disertakan:
+1. **Batas Bawah `MinValue { 0 s }` pada `NormalDistribution`:** Pada `DistCheckIn` ($\mu = 240\text{ s}, \sigma = 100\text{ s}$), distribusi normal murni masih berpeluang menghasilkan nilai negatif sebesar $P(X \lt 0) = \Phi(-2.4) \approx 0.0082$ (`0.82%`). Penambahan `MinValue { 0 s }` mencegah terjadinya *runtime error* akibat waktu negatif di JaamSim.
+2. **Durasi Simulasi (`RunDuration { 3 h }`):** Ditambahkan agar simulasi dan perekaman file `.log` berhenti otomatis setelah `3 jam` waktu simulasi (`10.800 detik`).
+3. **Analisis Antrean (*Bottleneck*):** Rata-rata laju kedatangan penumpang adalah $\lambda = \frac{1}{75}\text{ penumpang/detik}$ ($48\text{ penumpang/jam}$), sedangkan kapasitas 1 loket *check-in* hanya $\mu_1 = \frac{1}{240}\text{ penumpang/detik}$ ($15\text{ penumpang/jam}$). Karena $\rho_1 = \frac{\lambda}{\mu_1} = 3.2 \gt 1$, penumpukan antrean paling panjang terjadi di `AntreanCheckIn`.
 
-#### 6. Cuplikan Konfigurasi Utama (`Activity2.cfg`)
+#### 5. Konfigurasi Utama (`Activity2.cfg`)
 ```cfg
 # Distribusi Probabilitas
 DistKedatangan Mean { 75  s }
@@ -196,22 +185,17 @@ JalanKeRuangTunggu NextComponent { RuangTunggu }
 
 ### Kesimpulan (Aktivitas 2)
 
-1. Pemodelan stokastik menggunakan objek *Probability Distribution* (`ExponentialDistribution`, `TriangularDistribution`, dan `NormalDistribution`) mampu merepresentasikan variasi acak waktu antar-kedatangan, waktu berjalan penumpang, serta waktu pelayanan petugas di bandara secara lebih realistis dibandingkan model deterministik pada Tugas 1.
-2. Pada `TriangularDistribution` di JaamSim (`MinValue = 100 s`, `Mode = 160 s`, `MaxValue = 350 s`), nilai `160 detik` berperan sebagai modus sehingga menghasilkan rata-rata aktual sebesar `203,33 detik`, sedangkan batas bawah `MinValue { 0 s }` pada `NormalDistribution` menjaga agar waktu proses selalu bernilai non-negatif selama simulasi.
-3. Dengan ketersediaan 1 petugas dan 1 antrean pada tiap titik layanan, loket *check-in* ($\mu_1 = 1/240\text{ penumpang/detik}$) menjadi titik kemacetan utama (*bottleneck*) terhadap laju kedatangan penumpang ($\lambda = 1/75\text{ penumpang/detik}$), sehingga antrean terpanjang terakumulasi pada `AntreanCheckIn`.
+1. Pemodelan stokastik dengan *Probability Distribution* (`ExponentialDistribution`, `TriangularDistribution`, dan `NormalDistribution`) mampu menggambarkan variasi acak waktu antar-kedatangan, waktu berjalan penumpang, dan waktu pelayanan petugas secara lebih realistis dibanding model deterministik pada Tugas 1.
+2. Pada `TriangularDistribution` di JaamSim (`MinValue = 100 s`, `Mode = 160 s`, `MaxValue = 350 s`), nilai `160 detik` berperan sebagai modus dengan rata-rata aktual `203,33 detik`, sementara batas bawah `MinValue { 0 s }` pada `NormalDistribution` menjaga agar waktu proses tetap bernilai non-negatif.
+3. Dengan 1 petugas dan 1 antrean di tiap titik layanan, loket *check-in* ($\mu_1 = 1/240\text{ penumpang/detik}$) menjadi titik hambatan utama (*bottleneck*) terhadap laju kedatangan penumpang ($\lambda = 1/75\text{ penumpang/detik}$), sehingga antrean terpanjang menumpuk di `AntreanCheckIn`.
 
 ---
 
 ## Aktivitas 3: Pemilahan Ruang Tunggu dengan Branch, DiscreteDistribution, & EntityLogger
 
-> **File Jawaban:**
-> - Model JaamSim: [`Aktivitas_3/Aktivitas3.cfg`](./Aktivitas_3/Aktivitas3.cfg)
-> - Log Domestik: [`Aktivitas_3/Aktivitas3-LoggerDomestik.log`](./Aktivitas_3/Aktivitas3-LoggerDomestik.log)
-> - Log Internasional: [`Aktivitas_3/Aktivitas3-LoggerInternasional.log`](./Aktivitas_3/Aktivitas3-LoggerInternasional.log)
-
 ### Penjelasan Tugas (Aktivitas 3)
 
-Memodifikasi model dari Aktivitas 2 untuk memodelkan pemisahan ruang tunggu penumpang berdasarkan tujuan penerbangan:
+Pada aktivitas ini, model dari Aktivitas 2 dimodifikasi untuk memisahkan ruang tunggu penumpang berdasarkan tujuan penerbangannya:
 1. **Penumpang tujuan domestik** masuk ke ruang tunggu tujuan domestik.
 2. **Penumpang tujuan internasional** masuk ke ruang tunggu tujuan internasional.
 3. Menggunakan objek **`Branch`** dari panel *Model Builder* untuk memilah penumpang domestik dan internasional.
@@ -222,7 +206,7 @@ Memodifikasi model dari Aktivitas 2 untuk memodelkan pemisahan ruang tunggu penu
 
 ### Jawaban & Pembahasan (Aktivitas 3)
 
-#### Tampilan Hasil Simulasi pada JaamSim
+#### Tampilan Simulasi di JaamSim
 
 ![Simulasi Keberangkatan Penumpang Bandara - Aktivitas 3](./Aktivitas_3/aktivitas3_jaamsim.png)
 
@@ -248,7 +232,7 @@ flowchart LR
 3. **`LoggerDomestik` & `LoggerInternasional` (`EntityLogger`):**
    - Dipasang tepat sebelum `RuangTungguDomestik` dan `RuangTungguInternasional` untuk mencatat waktu simulasi (`this.SimTime`), nama entitas (`this.obj`), dan total waktu entitas berada di dalam sistem bandara (`this.obj.TotalTime`).
 
-#### 3. Cuplikan Konfigurasi (`Aktivitas3.cfg`)
+#### 3. Konfigurasi Utama (`Aktivitas3.cfg`)
 ```cfg
 # Distribusi Diskrit Tujuan Penerbangan: 90% Domestik (1), 10% Internasional (2)
 DistTujuan UnitType { DimensionlessUnit }
@@ -271,7 +255,7 @@ Dari simulasi selama `3 jam` pada JaamSim, tercatat **41 penumpang** yang telah 
 - **Domestik (`Aktivitas3-LoggerDomestik.log`):** 37 penumpang (`90.2%`)
 - **Internasional (`Aktivitas3-LoggerInternasional.log`):** 4 penumpang (`9.8%`)
 
-Contoh cuplikan isi `Aktivitas3-LoggerDomestik.log`:
+Contoh isi `Aktivitas3-LoggerDomestik.log`:
 ```text
 this.SimTime/1[h]	this.obj
 0.26867106166666666	KedatanganPenumpang_1
@@ -292,21 +276,16 @@ this.SimTime/1[h]	this.obj
 
 ### Kesimpulan (Aktivitas 3)
 
-1. Penggunaan objek `Branch` (`PemilahTujuan`) yang dihubungkan langsung ke `DiscreteDistribution` (`DistTujuan` dengan probabilitas `0.90` domestik dan `0.10` internasional) efektif memisahkan aliran entitas menuju `RuangTungguDomestik` dan `RuangTungguInternasional` secara proporsional tanpa memerlukan penyimpanan atribut pada entitas.
-2. Penempatan dua objek `EntityLogger` (`LoggerDomestik` dan `LoggerInternasional`) tepat sebelum masing-masing `EntitySink` memudahkan pencatatan otomatis waktu selesai simulasi (`SimTime`) serta total waktu penumpang berada di dalam sistem (`TotalTime`) ke file `.log` terpisah untuk tiap tujuan penerbangan.
+1. Penggunaan objek `Branch` (`PemilahTujuan`) yang terhubung langsung ke `DiscreteDistribution` (`DistTujuan` dengan peluang `0.90` domestik dan `0.10` internasional) memisahkan aliran entitas ke `RuangTungguDomestik` dan `RuangTungguInternasional` secara proporsional tanpa perlu menyimpan atribut pada entitas.
+2. Penempatan dua objek `EntityLogger` (`LoggerDomestik` dan `LoggerInternasional`) tepat sebelum masing-masing `EntitySink` memudahkan pencatatan otomatis waktu selesai simulasi (`SimTime`) serta total waktu penumpang di dalam sistem (`TotalTime`) ke file `.log` terpisah untuk tiap tujuan penerbangan.
 
 ---
 
 ## Aktivitas 4: Pemilahan Ruang Tunggu Berbasis Atribut Entitas (`kodePenumpang`)
 
-> **File Jawaban:**
-> - Model JaamSim: [`Aktivitas_4/Aktivitas4.cfg`](./Aktivitas_4/Aktivitas4.cfg)
-> - Log Domestik (`kodePenumpang = 1`): [`Aktivitas_4/Aktivitas4-EntityLogger1.log`](./Aktivitas_4/Aktivitas4-EntityLogger1.log)
-> - Log Internasional (`kodePenumpang = 2`): [`Aktivitas_4/Aktivitas4-EntityLogger2.log`](./Aktivitas_4/Aktivitas4-EntityLogger2.log)
-
 ### Penjelasan Tugas (Aktivitas 4)
 
-Memodifikasi model dari Aktivitas 3 dengan **tujuan bisnis yang sama namun mekanisme pemodelan berbeda**, yaitu menggunakan **atribut melekat pada entitas (`SimEntity`)**:
+Pada aktivitas ini, model dari Aktivitas 3 dimodifikasi dengan **tujuan yang sama namun pendekatan berbeda**, yaitu memanfaatkan **atribut yang melekat pada entitas (`SimEntity`)**:
 1. Mendefinisikan atribut `kodePenumpang` (`1` = penumpang domestik, `2` = penumpang internasional) pada objek **`SimEntity`**.
 2. Menggunakan objek **`DiscreteDistribution`** (`DiscreteDistribution2`) untuk mengatur probabilitas **90% penumpang domestik** dan **10% penumpang internasional**.
 3. Menggunakan objek **`Assign`** pada *Process Flow* untuk memberikan nilai acak dari `DiscreteDistribution2` ke atribut entitas dengan ekspresi:
@@ -320,7 +299,7 @@ Memodifikasi model dari Aktivitas 3 dengan **tujuan bisnis yang sama namun mekan
 
 ### Jawaban & Pembahasan (Aktivitas 4)
 
-#### Tampilan Hasil Simulasi pada JaamSim
+#### Tampilan Simulasi di JaamSim
 
 ![Simulasi Keberangkatan Penumpang Bandara - Aktivitas 4](./Aktivitas_4/aktivitas4_jaamsim.png)
 
@@ -348,7 +327,7 @@ flowchart LR
 | Isi kolom tambahan `EntityLogger` | Hanya kolom standar (`SimTime`, `obj`, `TotalTime`) | Mencatat kolom tambahan `this.obj.kodePenumpang` (`1` atau `2`) |
 | Keunggulan pemodelan | Lebih ringkas untuk percabangan sederhana | Lebih realistis jika proses tengah (misal loket check-in/imigrasi) nantinya bergantung pada jenis tiket penumpang |
 
-#### 3. Cuplikan Konfigurasi Kunci (`Aktivitas4.cfg`)
+#### 3. Konfigurasi Utama (`Aktivitas4.cfg`)
 ```cfg
 # 1. Definisi atribut kodePenumpang pada SimEntity Penumpang (nilai awal 0)
 Penumpang AttributeDefinitionList { { kodePenumpang  0 } }
@@ -377,9 +356,9 @@ EntityLogger2 DataSource { { 'this.obj.kodePenumpang' } }
 ```
 
 #### 4. Hasil Pencatatan Log (`Aktivitas4-EntityLogger1.log` & `Aktivitas4-EntityLogger2.log`)
-Pada simulasi berdurasi `3 jam` di JaamSim (`2026-09`), sebanyak **41 penumpang** tercatat masuk ruang tunggu dengan proporsi **37 penumpang domestik (`90.2%`)** dan **4 penumpang internasional (`9.8%`)**, sangat presisi terhadap probabilitas teoritis `90% : 10%`.
+Pada simulasi berdurasi `3 jam` di JaamSim (`2026-09`), sebanyak **41 penumpang** tercatat masuk ke ruang tunggu dengan proporsi **37 penumpang domestik (`90.2%`)** dan **4 penumpang internasional (`9.8%`)**, sangat mendekati probabilitas teoritis `90% : 10%`.
 
-Cuplikan `Aktivitas4-EntityLogger1.log` (Domestik, seluruh baris bernilai `kodePenumpang = 1.0`):
+Contoh isi `Aktivitas4-EntityLogger1.log` (Domestik, seluruh baris bernilai `kodePenumpang = 1.0`):
 ```text
 this.SimTime/1[h]	this.obj	this.obj.kodePenumpang
 0.26867106166666666	KedatanganPenumpang_1	1.0
@@ -400,19 +379,16 @@ this.SimTime/1[h]	this.obj	this.obj.kodePenumpang
 
 ### Kesimpulan (Aktivitas 4)
 
-1. Pendekatan berbasis atribut entitas `kodePenumpang` pada `SimEntity` yang diisi menggunakan objek `Assign` (`this.obj.kodePenumpang = [DiscreteDistribution2].Value`) memberikan fleksibilitas pemodelan yang lebih tinggi dibandingkan percabangan langsung pada Aktivitas 3, karena informasi jenis penerbangan melekat pada masing-masing entitas sejak awal memasuki sistem hingga keluar menuju ruang tunggu.
-2. Pemilahan aliran pada objek `Branch` menggunakan ekspresi `'this.obj.kodePenumpang'` serta perekaman `DataSource` pada `EntityLogger1` dan `EntityLogger2` berhasil memisahkan dan memverifikasi data penumpang domestik (`kodePenumpang = 1.0`, `90,2%`) dan internasional (`kodePenumpang = 2.0`, `9,8%`) secara konsisten terhadap proporsi teoritis `90% : 10%`.
+1. Pendekatan berbasis atribut entitas `kodePenumpang` pada `SimEntity` yang diisi melalui objek `Assign` (`this.obj.kodePenumpang = [DiscreteDistribution2].Value`) memberikan fleksibilitas lebih tinggi dibanding percabangan langsung pada Aktivitas 3, karena informasi jenis penerbangan melekat pada entitas sejak awal masuk sistem hingga menuju ruang tunggu.
+2. Pemilahan aliran di objek `Branch` menggunakan ekspresi `'this.obj.kodePenumpang'` serta perekaman `DataSource` pada `EntityLogger1` dan `EntityLogger2` berhasil memisahkan dan mencatat data penumpang domestik (`kodePenumpang = 1.0`, `90,2%`) dan internasional (`kodePenumpang = 2.0`, `9,8%`) secara konsisten dengan proporsi teoritis `90% : 10%`.
 
 ---
 
 ## Aktivitas 5: Random Number Generator (LCM) & Random Variate Generator (Inverse Transformation)
 
-> **File Jawaban Utama:** [`Aktivitas_5/Aktivitas5.xlsx`](./Aktivitas_5/Aktivitas5.xlsx)  
-> **Skrip Alat Bantu Pembangkit & Verifikasi (Tambahan):** [`Aktivitas_5/generate_aktivitas5.py`](./Aktivitas_5/generate_aktivitas5.py)
-
 ### Penjelasan Tugas (Aktivitas 5)
 
-Membuat satu file Microsoft Excel (`Aktivitas5.xlsx`) dengan ketentuan:
+Pada aktivitas ini, dibuat satu file Microsoft Excel (`Aktivitas5.xlsx`) dengan ketentuan sebagai berikut:
 1. **Sheet 1:**
    - Membuat *Random Number Generator* (RNG) di Microsoft Excel yang mengimplementasikan teknik **Linear Congruential Method (LCM)** sesuai halaman 9 pada referensi `RNG1.pdf`.
    - Mendemonstrasikan rumus Excel tersebut untuk membangkitkan **150 bilangan acak** ($R_1, R_2, \dots, R_{150}$).
@@ -462,7 +438,7 @@ Dengan parameter ini, generator memiliki panjang siklus penuh $P = 65.536 \gg 15
 
 ![Parameter LCM pada Sheet 1](./Aktivitas_5/Screenshot%202026-12-07%20124351.png)
 
-#### 3. Cuplikan Hasil 150 Bilangan Acak & Verifikasi Statistik (`Sheet1_LCM`)
+#### 3. Hasil 150 Bilangan Acak & Verifikasi Statistik (`Sheet1_LCM`)
 
 ![Tabel Hasil 150 Bilangan Acak LCM](./Aktivitas_5/Screenshot%202026-12-07%20124410.png)
 
@@ -549,7 +525,7 @@ $$
 
 ![Parameter Distribusi Eksponensial dan Weibull pada Sheet 2](./Aktivitas_5/Screenshot%202026-12-07%20124447.png)
 
-#### 3. Cuplikan Hasil 150 Random Variates & Verifikasi Statistik (`Sheet2_InverseTransform`)
+#### 3. Hasil 150 Random Variates & Verifikasi Statistik (`Sheet2_InverseTransform`)
 
 ![Tabel Hasil 150 Random Variates Eksponensial dan Weibull](./Aktivitas_5/Screenshot%202026-12-07%20124454.png)
 
@@ -582,15 +558,12 @@ $$
 
 ### Kesimpulan (Aktivitas 5)
 
-1. Implementasi metode *Linear Congruential Method* (LCM) pada Sheet 1 dengan parameter periode penuh ($X_0 = 12345$, $a = 25173$, $c = 13849$, $m = 65536$) berhasil membangkitkan 150 bilangan acak seragam $R_i \in (0, 1)$ menggunakan formula Excel tanpa pengulangan siklus pendek, dengan rata-rata sampel `0.506435` (mendekati nilai teoritis $E(R) = 0.500000$) dan variansi sampel `0.092969` (mendekati nilai teoritis $V(R) = 1/12 \approx 0.083333$).
-2. Implementasi teknik *Inverse Transformation* pada Sheet 2 dengan mengambil sumber bilangan acak langsung dari Sheet 1 berhasil menghasilkan masing-masing 150 sampel variabel acak **Distribusi Eksponensial** ($\lambda = 0.02$, rata-rata sampel `51.6915` terhadap mean teoritis `50.0000`) dan **Distribusi Weibull** ($\alpha = 6, \beta = 1.5$, rata-rata sampel `5.5201` terhadap mean teoritis `5.4165`) yang sesuai dengan karakteristik distribusi teoritisnya.
+1. Penerapan metode *Linear Congruential Method* (LCM) pada Sheet 1 dengan parameter periode penuh ($X_0 = 12345$, $a = 25173$, $c = 13849$, $m = 65536$) berhasil membangkitkan 150 bilangan acak seragam $R_i \in (0, 1)$ di Excel tanpa pengulangan siklus pendek. Rata-rata sampelnya `0.506435` (mendekati nilai teoritis $E(R) = 0.500000$) dan variansi sampelnya `0.092969` (mendekati nilai teoritis $V(R) = 1/12 \approx 0.083333$).
+2. Penerapan teknik *Inverse Transformation* pada Sheet 2 dengan mengambil sumber bilangan acak langsung dari Sheet 1 berhasil menghasilkan masing-masing 150 sampel variabel acak **Distribusi Eksponensial** ($\lambda = 0.02$, rata-rata sampel `51.6915` vs mean teoritis `50.0000`) dan **Distribusi Weibull** ($\alpha = 6, \beta = 1.5$, rata-rata sampel `5.5201` vs mean teoritis `5.4165`) yang sesuai dengan karakteristik teoritisnya.
 
 ---
 
 ## Activity 6: Input Modeling (Defect Resolution Lead Time)
-
-> **File Jawaban Utama:** [`Aktivitas_6/Activity6.xlsx`](./Aktivitas_6/Activity6.xlsx)  
-> **Skrip Alat Bantu Pembangkit & Verifikasi (Tambahan):** [`Aktivitas_6/generate_activity6.py`](./Aktivitas_6/generate_activity6.py)
 
 ### Penjelasan Tugas (Activity 6)
 
@@ -605,14 +578,14 @@ Sebuah tim *cloud-native software engineering* beroperasi di bawah *Service Leve
 | `Bug-5` | `22.1` | `Bug-10` | `84.6` | `Bug-15` | `101.9` |
 
 **Ketentuan Tugas:**
-- Menentukan distribusi probabilitas teoritis yang tepat berdasarkan data *lead time* menggunakan **Microsoft Excel** (`Activity6.xlsx`).
-- Wajib mengikuti secara ketat prosedur pada dua materi referensi yang diberikan (**`Input_Modeling 1.pdf`** dan **`Input_Modeling 2.pdf`**).
+- Menentukan distribusi probabilitas teoritis yang paling sesuai dengan data *lead time* menggunakan **Microsoft Excel** (`Activity6.xlsx`).
+- Mengikuti langkah-langkah pada dua materi referensi yang diberikan (**`Input_Modeling 1.pdf`** dan **`Input_Modeling 2.pdf`**).
 
 ---
 
 ### Jawaban & Pembahasan (Activity 6)
 
-Sesuai kerangka kerja standar industri pada **`Input_Modeling 1.pdf` (Slide 5-28)** dan **`Input_Modeling 2.pdf` (Halaman 2-8)**, proses *Input Modeling* dilaksanakan melalui **empat tahapan berurutan**:
+Mengikuti kerangka kerja pada **`Input_Modeling 1.pdf` (Slide 5-28)** dan **`Input_Modeling 2.pdf` (Halaman 2-8)**, proses *Input Modeling* dijalankan melalui **empat tahapan berurutan**:
 
 ```mermaid
 flowchart LR
@@ -667,7 +640,7 @@ $$
 ![Step 2 EDA, Histogram, dan Step 3 Estimasi Parameter MLE pada Excel](./Aktivitas_6/Screenshot%202026-12-07%20124019.png)
 
 #### Step 4: Goodness-of-Fit (GoF) Evaluation menggunakan Kolmogorov-Smirnov (K-S) Test
-1. **Alasan Pemilihan Uji Kolmogorov-Smirnov (dibandingkan Uji Chi-Square):**
+1. **Alasan Memilih Uji Kolmogorov-Smirnov (dibandingkan Uji Chi-Square):**
    - Pada **`Input_Modeling 1.pdf` Slide 26**, tabel aturan jumlah kelas interval secara eksplisit menyatakan: untuk ukuran sampel **`n = 20` -> `Do not use chi-square test`**. Karena ukuran sampel data ini adalah $n = 15 \lt 20$, uji Chi-Square tidak direkomendasikan.
    - Pada **`Input_Modeling 2.pdf` Halaman 4**, dijelaskan bahwa **Kolmogorov-Smirnov (K-S) Test** lebih unggul dibandingkan $\chi^2$ untuk variabel acak kontinu berukuran sampel kecil karena membandingkan fungsi langkah distribusi empiris $S_n(x)$ langsung terhadap CDF teoritis $F_0(x)$ tanpa pengelompokan interval (*binning*) sembarang.
 
@@ -696,7 +669,7 @@ $$
 | 15 | `126.6` | `0.9430` | `1.0000` | `0.9333` | **`0.0570`** | `0.0097` |
 | **Maks** | - | - | - | - | $\mathbf{D^+ = 0.0570}$ | $\mathbf{D^- = 0.0701}$ |
 
-4. **Keputusan Statistik & Perbandingan Kandidat Distribusi:**
+4. **Hasil Uji Statistik & Perbandingan Distribusi:**
    - Statistik uji K-S dihitung sebagai:
 
 $$
@@ -720,5 +693,5 @@ $$
 
 ### Kesimpulan (Activity 6)
 
-1. Berdasarkan empat tahapan *Input Modeling* pada `Input_Modeling 1.pdf` dan `Input_Modeling 2.pdf`, data *defect resolution lead time* ($n = 15$) paling tepat dimodelkan menggunakan **Distribusi Eksponensial** dengan estimasi parameter *Maximum Likelihood* laju penyelesaian $\hat{\lambda} = \mathbf{0.022631}\text{ defect/jam}$ atau rata-rata durasi penyelesaian $\hat{\mu} = \mathbf{44.1867}\text{ jam}$.
-2. Hasil pengujian *Goodness-of-Fit* **Kolmogorov-Smirnov** pada taraf signifikansi $\alpha = 0.05$ menghasilkan deviasi maksimum $D_{\text{calc}} = 0.0701 \lt D_{0.05, 15} = 0.3376$ (serta koefisien determinasi kuantil Q-Q sebesar $R^2 = 0.9789$), sehingga hipotesis nol **diterima** (*Fail to Reject* $H_0$) dan distribusi `Exponential(Mean = 44.1867 hours)` valid digunakan sebagai *stochastic input driver* pada model *Discrete Event Simulation* evaluasi SLA tim rekayasa perangkat lunak.
+1. Mengacu pada empat tahapan *Input Modeling* di `Input_Modeling 1.pdf` dan `Input_Modeling 2.pdf`, data *defect resolution lead time* ($n = 15$) paling tepat dimodelkan dengan **Distribusi Eksponensial**, dengan estimasi parameter *Maximum Likelihood* laju penyelesaian $\hat{\lambda} = \mathbf{0.022631}\text{ defect/jam}$ atau rata-rata durasi penyelesaian $\hat{\mu} = \mathbf{44.1867}\text{ jam}$.
+2. Pengujian *Goodness-of-Fit* **Kolmogorov-Smirnov** pada taraf signifikansi $\alpha = 0.05$ menghasilkan deviasi maksimum $D_{\text{calc}} = 0.0701 \lt D_{0.05, 15} = 0.3376$ (serta koefisien determinasi kuantil Q-Q sebesar $R^2 = 0.9789$). Dengan demikian, hipotesis nol **tidak ditolak** (*Fail to Reject* $H_0$), sehingga distribusi `Exponential(Mean = 44.1867 hours)` layak digunakan sebagai *stochastic input driver* pada model *Discrete Event Simulation* untuk evaluasi SLA tim rekayasa perangkat lunak.
