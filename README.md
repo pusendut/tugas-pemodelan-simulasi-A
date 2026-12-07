@@ -1,6 +1,6 @@
 # Tugas Pemodelan dan Simulasi (A)
 
-Repositori ini berisi pengerjaan lengkap **4 aktivitas tugas** mata kuliah **Pemodelan dan Simulasi (Kelas A)** Departemen Teknik Informatika, FTEIC, Institut Teknologi Sepuluh Nopember (ITS), meliputi **Aktivitas 2, Aktivitas 3, Aktivitas 4** (menggunakan simulator kejadian diskrit **JaamSim**) serta **Aktivitas 5** (menggunakan **Microsoft Excel** untuk *Random Number Generation* & *Random Variate Generation*).
+Repositori ini berisi pengerjaan lengkap **5 aktivitas tugas** mata kuliah **Pemodelan dan Simulasi (Kelas A)** Departemen Teknik Informatika, FTEIC, Institut Teknologi Sepuluh Nopember (ITS), meliputi **Aktivitas 2, Aktivitas 3, Aktivitas 4** (menggunakan simulator kejadian diskrit **JaamSim**) serta **Aktivitas 5 dan Activity 6** (menggunakan **Microsoft Excel** untuk *Random Number Generation*, *Random Variate Generation*, dan *Input Modeling*).
 
 ---
 
@@ -28,6 +28,10 @@ Repositori ini berisi pengerjaan lengkap **4 aktivitas tugas** mata kuliah **Pem
    - [Jawaban & Pembahasan Sheet 1 (LCM)](#jawaban--pembahasan-sheet-1-linear-congruential-method-lcm)
    - [Jawaban & Pembahasan Sheet 2 (Inverse Transformation)](#jawaban--pembahasan-sheet-2-inverse-transformation-technique)
    - [Kesimpulan](#kesimpulan-aktivitas-5)
+6. [Activity 6: Input Modeling (Defect Resolution Lead Time)](#activity-6-input-modeling-defect-resolution-lead-time)
+   - [Penjelasan Tugas](#penjelasan-tugas-activity-6)
+   - [Jawaban & Pembahasan](#jawaban--pembahasan-activity-6)
+   - [Kesimpulan](#kesimpulan-activity-6)
 
 ---
 
@@ -48,6 +52,9 @@ tugas-pemodelan-simulasi-A/
 ├── Aktivitas_5/
 │   ├── Aktivitas5.xlsx                      # Workbook Excel RNG (LCM) & RVG (Inverse Transform)
 │   └── generate_aktivitas5.py               # Skrip pembangkit & verifikasi statistik Aktivitas 5
+├── Aktivitas_6/
+│   ├── Activity6.xlsx                       # Workbook Excel Input Modeling (4-Step Framework)
+│   └── generate_activity6.py                # Skrip pembangkit & verifikasi perhitungan Activity 6
 └── README.md
 ```
 
@@ -556,3 +563,126 @@ $$
 
 1. Implementasi metode *Linear Congruential Method* (LCM) pada Sheet 1 dengan parameter periode penuh ($X_0 = 12345$, $a = 25173$, $c = 13849$, $m = 65536$) berhasil membangkitkan 150 bilangan acak seragam $R_i \in (0, 1)$ menggunakan formula Excel tanpa pengulangan siklus pendek, dengan rata-rata sampel `0.506435` (mendekati nilai teoritis $E(R) = 0.500000$) dan variansi sampel `0.092969` (mendekati nilai teoritis $V(R) = 1/12 \approx 0.083333$).
 2. Implementasi teknik *Inverse Transformation* pada Sheet 2 dengan mengambil sumber bilangan acak langsung dari Sheet 1 berhasil menghasilkan masing-masing 150 sampel variabel acak **Distribusi Eksponensial** ($\lambda = 0.02$, rata-rata sampel `51.6915` terhadap mean teoritis `50.0000`) dan **Distribusi Weibull** ($\alpha = 6, \beta = 1.5$, rata-rata sampel `5.5201` terhadap mean teoritis `5.4165`) yang sesuai dengan karakteristik distribusi teoritisnya.
+
+---
+
+## Activity 6: Input Modeling (Defect Resolution Lead Time)
+
+> **File Jawaban Utama:** [`Aktivitas_6/Activity6.xlsx`](./Aktivitas_6/Activity6.xlsx)  
+> **Skrip Alat Bantu Pembangkit & Verifikasi (Tambahan):** [`Aktivitas_6/generate_activity6.py`](./Aktivitas_6/generate_activity6.py)
+
+### Penjelasan Tugas (Activity 6)
+
+Sebuah tim *cloud-native software engineering* beroperasi di bawah *Service Level Agreement* (SLA) penyelesaian *defect* (*bug*) yang melalui tahapan *triage*, *root cause analysis*, implementasi perbaikan kode, pengujian otomatis, *peer review*, hingga rilis produksi. Untuk mengevaluasi perencanaan kapasitas, kebutuhan staf, dan peluang pelanggaran SLA melalui *Discrete Event Simulation* (DES), dikumpulkan data historis *defect resolution lead time* (dalam satuan jam sejak *assignment* hingga *resolution*) sebanyak **15 observasi** ($n = 15$):
+
+| ID Defect | Lead Time (jam) | ID Defect | Lead Time (jam) | ID Defect | Lead Time (jam) |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| `Bug-1` | `9.8` | `Bug-6` | `17.4` | `Bug-11` | `48.3` |
+| `Bug-2` | `6.5` | `Bug-7` | `70.2` | `Bug-12` | `58.2` |
+| `Bug-3` | `13.5` | `Bug-8` | `27.0` | `Bug-13` | `40.3` |
+| `Bug-4` | `3.2` | `Bug-9` | `33.2` | `Bug-14` | `126.6` |
+| `Bug-5` | `22.1` | `Bug-10` | `84.6` | `Bug-15` | `101.9` |
+
+**Ketentuan Tugas:**
+- Menentukan distribusi probabilitas teoritis yang tepat berdasarkan data *lead time* menggunakan **Microsoft Excel** (`Activity6.xlsx`).
+- Wajib mengikuti secara ketat prosedur pada dua materi referensi yang diberikan (**`Input_Modeling 1.pdf`** dan **`Input_Modeling 2.pdf`**).
+
+---
+
+### Jawaban & Pembahasan (Activity 6)
+
+Sesuai kerangka kerja standar industri pada **`Input_Modeling 1.pdf` (Slide 5-28)** dan **`Input_Modeling 2.pdf` (Halaman 2-8)**, proses *Input Modeling* dilaksanakan melalui **empat tahapan berurutan**:
+
+```mermaid
+flowchart LR
+    S1["Step 1:<br/>Data Collection<br/>(n = 15 sampel)"] --> S2["Step 2:<br/>Distribution Identification<br/>(EDA, Histogram, Q-Q Plot)"]
+    S2 --> S3["Step 3:<br/>Parameter Estimation<br/>(Maximum Likelihood / MLE)"]
+    S3 --> S4["Step 4:<br/>Goodness-of-Fit Testing<br/>(Kolmogorov-Smirnov Test)"]
+```
+
+#### Step 1: Data Collection & Pengurutan Data
+- Sampel terdiri atas $n = 15$ pengamatan waktu penyelesaian *bug* kontinu bernilai positif ($x \gt 0$) yang dikumpulkan dari satu proyek perangkat lunak dengan kondisi operasional SLA yang homogen.
+- Menggunakan formula Excel `=SMALL($B$7:$B$21, i)`, diperoleh urutan statistik terurut $x_{(1)} \le x_{(2)} \le \dots \le x_{(15)}$ (jam):
+  `3.2, 6.5, 9.8, 13.5, 17.4, 22.1, 27.0, 33.2, 40.3, 48.3, 58.2, 70.2, 84.6, 101.9, 126.6`
+
+#### Step 2: Distribution Identification (EDA, Histogram, & Q-Q Plot)
+1. **Statistik Deskriptif (*Exploratory Data Analysis* / EDA, `Input_Modeling 2.pdf` Hal. 3 & `Input_Modeling 1.pdf` Slide 16):**
+
+| Metrik Statistik | Rumus Excel | Nilai Hasil | Interpretasi Berdasarkan Materi |
+| :--- | :--- | :---: | :--- |
+| Ukuran Sampel ($n$) | `=COUNT(B7:B21)` | `15` | Sampel kecil kontinu ($n \lt 20$) |
+| Jumlah Total ($\sum X_i$) | `=SUM(B7:B21)` | `662.80` jam | Total durasi penyelesaian 15 *bug* |
+| Rata-rata Sampel ($\bar{X}$) | `=AVERAGE(B7:B21)` | `44.1867` jam | $\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$ |
+| Variansi Sampel ($S^2$) | `=VAR.S(B7:B21)` | `1393.3470` $\text{jam}^2$ | $S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2$ |
+| Simpangan Baku ($S$) | `=STDEV.S(B7:B21)` | `37.3276` jam | $S = \sqrt{S^2}$ |
+| *Coefficient of Variation* ($\text{CV}$) | `=F11/F9` | **`0.8448`** | $\text{CV} = S/\bar{X} \approx 1.0 \implies$ ciri khas **Distribusi Eksponensial** |
+| *Sample Skewness* ($g_1$) | `=SKEW(B7:B21)` | **`+0.9667`** | $g_1 \gt 0$ (miring kanan kuat; mengeliminasi Normal & Uniform) |
+| Rentang Nilai ($[\min, \max]$) | `=MIN(...)`, `=MAX(...)` | `[3.2, 126.6]` jam | Bernilai positif murni ($x \ge 0$) |
+
+2. **Metode Histogram (`Input_Modeling 1.pdf` Slide 10-12):**  
+   Menggunakan aturan akar ukuran sampel $k = \lceil \sqrt{15} \rceil = 4$ kelas interval selebar `35 jam` pada rentang `[0, 140]`:
+   - `[0, 35]` jam: **8** observasi (`53.3%`)
+   - `(35, 70]` jam: **3** observasi (`20.0%`)
+   - `(70, 105]` jam: **3** observasi (`20.0%`)
+   - `(105, 140]` jam: **1** observasi (`6.7%`)
+
+   Bentuk histogram menunjukkan kurva peluruhan monoton miring ke kanan (*J-shaped decay*) dengan konsentrasi tinggi pada durasi pendek dan ekor kanan memanjang. Selain itu, berdasarkan *Common Pitfall #2* pada **`Input_Modeling 2.pdf` Halaman 2**, distribusi simetris tak-terbatas seperti **Normal** tidak tepat digunakan untuk durasi tugas non-negatif karena menghasilkan peluang nilai negatif sebesar $P(X \lt 0) = 11.8\%$. Berdasarkan karakteristik fisik domain ($x \ge 0$), bentuk histogram, nilai $\text{CV} \approx 1.0$, serta kemudahan analisis model satu parameter (`Input_Modeling 1.pdf` Slide 13), kandidat utama yang dipilih adalah **Distribusi Eksponensial**.
+
+#### Step 3: Parameter Estimation (Maximum Likelihood Estimation / MLE)
+Berdasarkan **`Input_Modeling 1.pdf` (Slide 20)** dan **`Input_Modeling 2.pdf` (Halaman 4 & 5)**, estimator *Maximum Likelihood* (MLE) untuk parameter laju ($\lambda$) pada distribusi Eksponensial $f(x) = \lambda e^{-\lambda x}$ ($x \ge 0$) adalah kebalikan dari rata-rata sampel:
+
+$$
+\hat{\lambda} = \frac{1}{\bar{X}} = \frac{1}{44.186667} = 0.022631\text{ penyelesaian/jam}
+$$
+
+dengan rata-rata waktu penyelesaian (*mean parameter*) $\hat{\mu} = \bar{X} = 44.1867\text{ jam}$, sehingga fungsi distribusi kumulatif (CDF) teoritisnya adalah:
+
+$$
+F_0(x) = 1 - e^{-\hat{\lambda} x} = 1 - e^{-0.022631 x}, \qquad x \ge 0
+$$
+
+#### Step 4: Goodness-of-Fit (GoF) Evaluation menggunakan Kolmogorov-Smirnov (K-S) Test
+1. **Alasan Pemilihan Uji Kolmogorov-Smirnov (dibandingkan Uji Chi-Square):**
+   - Pada **`Input_Modeling 1.pdf` Slide 26**, tabel aturan jumlah kelas interval secara eksplisit menyatakan: untuk ukuran sampel **`n = 20` -> `Do not use chi-square test`**. Karena ukuran sampel data ini adalah $n = 15 \lt 20$, uji Chi-Square tidak direkomendasikan.
+   - Pada **`Input_Modeling 2.pdf` Halaman 4**, dijelaskan bahwa **Kolmogorov-Smirnov (K-S) Test** lebih unggul dibandingkan $\chi^2$ untuk variabel acak kontinu berukuran sampel kecil karena membandingkan fungsi langkah distribusi empiris $S_n(x)$ langsung terhadap CDF teoritis $F_0(x)$ tanpa pengelompokan interval (*binning*) sembarang.
+
+2. **Perumusan Hipotesis ($\alpha = 0.05$):**
+   - $H_0$: Data *defect resolution lead time* $X$ berdistribusi $\text{Exponential}(\hat{\lambda} = 0.022631\text{ /jam}$, $\text{mean} = 44.1867\text{ jam})$.
+   - $H_1$: Data *defect resolution lead time* $X$ **tidak** berdistribusi $\text{Exponential}(\hat{\lambda} = 0.022631\text{ /jam})$.
+
+3. **Tabel Perhitungan Uji Kolmogorov-Smirnov (`Input_Modeling 2.pdf` Hal. 7-8):**
+
+| $i$ | $x_{(i)}$ (jam) | $F_0(x_{(i)}) = 1 - e^{-\hat{\lambda} x_{(i)}}$ | $i / n$ | $(i - 1) / n$ | $D^+_i = i/n - F_0(x_{(i)})$ | $D^-_i = F_0(x_{(i)}) - (i-1)/n$ |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1 | `3.2` | `0.0699` | `0.0667` | `0.0000` | `-0.0032` | `0.0699` |
+| 2 | `6.5` | `0.1368` | `0.1333` | `0.0667` | `-0.0035` | **`0.0701`** |
+| 3 | `9.8` | `0.1989` | `0.2000` | `0.1333` | `0.0011` | `0.0656` |
+| 4 | `13.5` | `0.2633` | `0.2667` | `0.2000` | `0.0034` | `0.0633` |
+| 5 | `17.4` | `0.3255` | `0.3333` | `0.2667` | `0.0078` | `0.0588` |
+| 6 | `22.1` | `0.3936` | `0.4000` | `0.3333` | `0.0064` | `0.0602` |
+| 7 | `27.0` | `0.4572` | `0.4667` | `0.4000` | `0.0095` | `0.0572` |
+| 8 | `33.2` | `0.5283` | `0.5333` | `0.4667` | `0.0051` | `0.0616` |
+| 9 | `40.3` | `0.5983` | `0.6000` | `0.5333` | `0.0017` | `0.0650` |
+| 10 | `48.3` | `0.6648` | `0.6667` | `0.6000` | `0.0018` | `0.0648` |
+| 11 | `58.2` | `0.7321` | `0.7333` | `0.6667` | `0.0012` | `0.0654` |
+| 12 | `70.2` | `0.7958` | `0.8000` | `0.7333` | `0.0042` | `0.0625` |
+| 13 | `84.6` | `0.8526` | `0.8667` | `0.8000` | `0.0141` | `0.0526` |
+| 14 | `101.9` | `0.9004` | `0.9333` | `0.8667` | `0.0330` | `0.0337` |
+| 15 | `126.6` | `0.9430` | `1.0000` | `0.9333` | **`0.0570`** | `0.0097` |
+| **Maks** | - | - | - | - | $\mathbf{D^+ = 0.0570}$ | $\mathbf{D^- = 0.0701}$ |
+
+4. **Keputusan Statistik & Perbandingan Kandidat Distribusi:**
+   - Statistik uji K-S dihitung sebagai:
+
+$$
+D_{\text{calc}} = \max(D^+, D^-) = \max(0.0570, 0.0701) = 0.0701
+$$
+
+   - Untuk $n = 15$ pada taraf signifikansi $\alpha = 0.05$, nilai kritis tabel Kolmogorov-Smirnov adalah $D_{0.05, 15} = \mathbf{0.3376}$ (bahkan jika diuji terhadap batas kritis Lilliefors yang lebih ketat untuk parameter Eksponensial terestimasi, yaitu $0.2651$, nilai $0.0701$ tetap jauh lebih kecil).
+   - Karena $D_{\text{calc}} (0.0701) \lt D_{\text{critical}} (0.3376)$, maka keputusannya adalah **Gagal Menolak** $H_0$ (*Fail to Reject* $H_0$).
+   - Pada sheet pendukung `Candidate_Comparison` di `Activity6.xlsx`, dilakukan pula evaluasi K-S terhadap keluarga distribusi alternatif dari materi (`Weibull` dengan $\hat{\beta} = 1.1948, \hat{\alpha} = 46.9409$ menghasilkan $D_{\text{calc}} = 0.0701$ namun membutuhkan estimasi numerik iteratif 2 parameter dan $\hat{\beta} \approx 1$ pada dasarnya mereduksi ke Eksponensial; `Lognormal` menghasilkan $D_{\text{calc}} = 0.0896$; `Normal` menghasilkan $D_{\text{calc}} = 0.1491$ dan melanggar batas non-negatif; `Uniform` menghasilkan $D_{\text{calc}} = 0.3012$). Dengan demikian, **Distribusi Eksponensial** adalah model input terbaik dan paling parsimonius.
+
+### Kesimpulan (Activity 6)
+
+1. Berdasarkan empat tahapan *Input Modeling* pada `Input_Modeling 1.pdf` dan `Input_Modeling 2.pdf`, data *defect resolution lead time* ($n = 15$) paling tepat dimodelkan menggunakan **Distribusi Eksponensial** dengan estimasi parameter *Maximum Likelihood* laju penyelesaian $\hat{\lambda} = \mathbf{0.022631}\text{ defect/jam}$ atau rata-rata durasi penyelesaian $\hat{\mu} = \mathbf{44.1867}\text{ jam}$.
+2. Hasil pengujian *Goodness-of-Fit* **Kolmogorov-Smirnov** pada taraf signifikansi $\alpha = 0.05$ menghasilkan deviasi maksimum $D_{\text{calc}} = 0.0701 \lt D_{0.05, 15} = 0.3376$ (serta koefisien determinasi kuantil Q-Q sebesar $R^2 = 0.9789$), sehingga hipotesis nol **diterima** (*Fail to Reject* $H_0$) dan distribusi `Exponential(Mean = 44.1867 hours)` valid digunakan sebagai *stochastic input driver* pada model *Discrete Event Simulation* evaluasi SLA tim rekayasa perangkat lunak.
