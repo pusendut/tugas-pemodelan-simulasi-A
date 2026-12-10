@@ -53,11 +53,9 @@ tugas-pemodelan-simulasi-A/
 │   ├── Aktivitas4-EntityLogger2.log         # Log kodePenumpang = 2 (Internasional)
 │   └── aktivitas4_jaamsim.png               # Tangkapan layar simulasi Aktivitas 4 di JaamSim
 ├── Aktivitas_5/
-│   ├── Aktivitas5.xlsx                      # Workbook Excel RNG (LCM) & RVG (Inverse Transform)
-│   └── generate_aktivitas5.py               # Skrip pembangkit & verifikasi statistik Aktivitas 5
+│   └── Aktivitas5.xlsx                      # Workbook Excel RNG (LCM) & RVG (Inverse Transform)
 ├── Aktivitas_6/
-│   ├── Activity6.xlsx                       # Workbook Excel Input Modeling (4-Step Framework)
-│   └── generate_activity6.py                # Skrip pembangkit & verifikasi perhitungan Activity 6
+│   └── Activity6.xlsx                       # Workbook Excel Input Modeling (4-Step Framework)
 └── README.md
 ```
 
